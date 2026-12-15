@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Nicholas Naughton</title>
+  <meta name="description" content="Get in touch with Nicholas Naughton — freelance and retainer work in brand identity, packaging, and digital campaigns. Based in Petaluma, CA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght@9..144,400..600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="/">Nicholas Naughton</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="/client-work/">Client Work</a></li>
+          <li><a href="/#fine-art">Fine Art</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact" id="main">
+
+    <!-- Page header -->
+    <section class="about-intro wrap" aria-labelledby="contact-title">
+      <h1 class="about-intro__title" id="contact-title">Let&rsquo;s talk</h1>
+      <hr class="about-rule">
+    </section>
+
+    <!-- Intro + contact methods -->
+    <section class="contact-body wrap" aria-label="Ways to get in touch">
+      <p class="contact-intro">Open to freelance and retainer work in brand identity, packaging, and digital campaigns. Also happy to hear from anyone interested in fine art, prints, or just wants to say hi.</p>
+
+      <ul class="contact-list">
+        <li>
+          <a class="contact-link" href="mailto:nicknaughton@gmail.com">Email</a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.instagram.com/nicholasnaughton" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.linkedin.com/in/nicholas-naughton/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.jemmaclareswatek.com/pages/work-with-me" target="_blank" rel="noopener noreferrer">Contact The Good Job Studios</a>
+        </li>
+      </ul>
+
+      <p class="contact-location">Based in Petaluma, CA</p>
+    </section>
+
+  </main>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    navToggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
+      navToggle.setAttribute("aria-expanded", open);
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+
+  <footer class="site-footer" id="contact">
+    <p class="footer-word" aria-hidden="true">Naughton</p>
+    <div class="footer-meta wrap">
+      <p>&copy; 2026</p>
+      <a href="https://instagram.com/" rel="me">Instagram</a>
+    </div>
+  </footer>
+</body>
+</html>

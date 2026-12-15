@@ -1,0 +1,2075 @@
+/* ============================================================
+   Nicholas Naughton — shared site styles
+   Tokens (color + type) live in :root so every page reuses them.
+   ============================================================ */
+
+/* Now Playing JNL and Fierce Femme are licensed faces served from
+   portfolio/fonts/. */
+@font-face {
+  font-family: "Now Playing JNL";
+  src: url("fonts/NowPlayingJNL.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fierce Femme";
+  src: url("fonts/FierceFemme.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  /* ---- Color palette ---- */
+  --ink: #1e0e16;       /* type color from the type spec */
+  --red: #dd3926;
+  --red-deep: #bf2e21;  /* H3 / section labels */
+  --sand: #e6dab1;
+  --paper: #fafbeb;
+  --charcoal: #383138;
+  --pink: #f490a4;
+  --blue: #36499b;
+  --orange: #fbb445;
+  --sky: #96d8eb;
+  --sky-soft: #b0d3d9;  /* footer field, sampled from the design */
+  --focus-blue: #afd4dc; /* About focus card, sampled from the floral art */
+  --green: #00773e;
+  --maroon: #8f1c1c;
+  --mustard: #ceb63b;
+  --hero-green: #218b1d; /* homepage floral ground */
+  --gold: #ddae00;       /* poppy / sunflower centers */
+
+  /* ---- Families ---- */
+  --font-title: "Now Playing JNL", "DM Sans", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-hand: "Fierce Femme", "Caveat", cursive;
+
+  /* ---- Type scale (fluid, from the spec: 21 / 22 / 18 / 19 / 300) ---- */
+  --text-title: 1.3125rem;
+  --text-menu: clamp(1.0625rem, 0.95rem + 0.55vw, 1.375rem);
+  --text-label: clamp(0.875rem, 0.78rem + 0.4vw, 1.125rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-small: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+  --text-display: clamp(3.25rem, 19vw, 18.75rem);      /* oversized H1 */
+  --text-display-sm: clamp(2.25rem, 9.5vw, 9.5rem);    /* mid-size display */
+  --text-hand: clamp(1.75rem, 1rem + 3.5vw, 3.75rem);
+
+  --track-label: 0.18em;  /* 18% */
+  --track-body: 0.1em;    /* 10% */
+  --track-display: -0.04em;
+  --leading-display: 0.75;
+
+  /* ---- Rhythm ---- */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --space: clamp(3.5rem, 9vw, 9rem);
+  --space-sm: clamp(1.5rem, 3.5vw, 3rem);
+  --text-gap: 1.25rem; /* header-to-paragraph gap in every text blurb */
+  --border: 1.5px solid var(--ink);
+  --radius: 1rem;
+}
+
+/* ---- Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--track-body);
+  /* Doodles bleed past the page edges by design. */
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+blockquote,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 90rem);
+  margin-inline: auto;
+}
+
+/* Layered compositions: every child shares one grid cell and the
+   tallest layer sets the height — no fixed heights anywhere. */
+.stack {
+  display: grid;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0.5rem;
+  padding: 0.5em 1em;
+  background: var(--ink);
+  color: var(--paper);
+  translate: 0 -300%;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Shared type roles ---- */
+.display,
+.display-sm {
+  font-weight: 1000;
+  line-height: var(--leading-display);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.display {
+  font-size: var(--text-display);
+}
+
+.display-sm {
+  font-size: var(--text-display-sm);
+}
+
+.kicker {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-transform: none;
+}
+
+.prose {
+  display: grid;
+  gap: var(--text-gap);
+  line-height: 1.15;
+  max-width: 34em;
+}
+
+/* Cards share rounded corners and a thin ink border. */
+.spec-card,
+.context-box {
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+/* Unboxed text blocks that sit directly in the layout. */
+.note {
+  position: relative;
+  display: grid;
+  gap: var(--text-gap);
+  align-content: start;
+}
+
+.note h3,
+.spec-card h3,
+.context-box h3 {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* Hand-drawn accents: pinned by percentage inside a relative
+   composition so they scale and travel with the layout. */
+.doodle {
+  position: absolute;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header {
+  padding-block: var(--space-sm);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+/* Mobile: hamburger in the upper right; menu drops below as a column. */
+.nav-toggle {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  padding: 0.8rem 0.6rem;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  position: relative;
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+}
+
+.nav-toggle span::before {
+  top: -0.4rem;
+}
+
+.nav-toggle span::after {
+  top: 0.4rem;
+}
+
+body.nav-open .nav-toggle span {
+  background: transparent;
+}
+
+body.nav-open .nav-toggle span::before {
+  top: 0;
+  rotate: 45deg;
+}
+
+body.nav-open .nav-toggle span::after {
+  top: 0;
+  rotate: -45deg;
+}
+
+.site-nav {
+  display: none;
+  width: 100%;
+}
+
+body.nav-open .site-nav {
+  display: block;
+}
+
+body.nav-open .site-nav ul {
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 0.75rem 0.25rem;
+}
+
+.site-title {
+  font-family: var(--font-title);
+  font-size: var(--text-title);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.site-nav a {
+  font-family: var(--font-serif);
+  font-size: var(--text-menu);
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--red-deep);
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  position: relative;
+  padding-block: var(--space-sm) var(--space);
+}
+
+.hero-comp {
+  margin-block-start: var(--space-sm);
+}
+
+.doodle-cup {
+  top: 10%;
+  right: 3%;
+  width: clamp(6rem, 22vw, 26rem);
+}
+
+.doodle-splat {
+  top: 52%;
+  right: 6%;
+  width: clamp(3rem, 9vw, 11rem);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-block-start: var(--space-sm);
+}
+
+.tags li {
+  border: var(--border);
+  border-radius: 100vmax;
+  padding: 0.6em 1.2em;
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Project context
+   ============================================================ */
+.context {
+  padding-block-end: 0;
+}
+
+.context-box {
+  position: relative;
+  padding: var(--space-sm);
+  display: grid;
+  gap: var(--text-gap);
+}
+
+.context-cols {
+  display: grid;
+  gap: var(--text-gap);
+}
+
+.context-cols p {
+  line-height: 1.15;
+}
+
+/* Hangs off the box's bottom-left corner; the 1.25rem intrusion is
+   less than the box padding, so it can never sit over text. */
+.doodle-wiggle {
+  left: -2%;
+  top: calc(100% - 1.25rem);
+  width: clamp(3.5rem, 10vw, 10rem);
+}
+
+.quote {
+  padding-block: var(--space) var(--space-sm);
+  text-align: center;
+  color: var(--red-deep);
+}
+
+.quote .hand {
+  font-size: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+}
+
+/* ============================================================
+   Numbered sections
+   ============================================================ */
+.case-section {
+  padding-block: var(--space-sm) var(--space);
+}
+
+.case-section > .wrap > .kicker,
+.case-section > .kicker {
+  display: block;
+  margin-block-end: var(--space-sm);
+}
+
+/* 01 — world building (full-bleed sand field) */
+.moodboard-section {
+  background: var(--sand);
+  padding-block: var(--space-sm) var(--space);
+}
+
+.moodboard-comp {
+  position: relative;
+}
+
+.moodboard {
+  width: 100%;
+}
+
+.doodle-mb-concentric {
+  left: -6%;
+  top: 38%;
+  width: clamp(4rem, 11vw, 12rem);
+}
+
+.doodle-mb-cup {
+  top: -6%;
+  right: 2%;
+  width: clamp(5rem, 14vw, 16rem);
+}
+
+.doodle-mb-vase {
+  right: -3%;
+  bottom: 4%;
+  width: clamp(3rem, 9vw, 10rem);
+}
+
+/* 02 — identity system
+   Mobile: the two logo variations share a row to keep the section
+   compact; desktop staggers them down the side column. */
+.identity-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.identity-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.identity-2color {
+  grid-area: 1 / 2;
+  width: 100%;
+}
+
+.identity-angled {
+  grid-area: 1 / 1;
+  width: min(90%, 18rem);
+  justify-self: center;
+}
+
+.identity-side .note {
+  grid-column: 1 / -1;
+}
+
+.doodle-wedge {
+  top: -55%;
+  right: 6%;
+  width: clamp(4rem, 10vw, 10rem);
+}
+
+.identity-word-row {
+  margin-block-start: var(--space-sm);
+  display: flex;
+  justify-content: center;
+}
+
+.identity-badge {
+  width: clamp(3rem, 6vw, 6.5rem);
+}
+
+/* 03 — color system
+   Desktop shows the full-width layout exported from the design;
+   mobile swaps to stacked blocks + a swatch row. The label and
+   COLOR headline overlay the field as live text. */
+/* Flush against the red typography field below — no paper strip. */
+.color-section {
+  padding-block: 0;
+}
+
+.color-img {
+  display: none;
+  width: 100%;
+}
+
+.color-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  aspect-ratio: 1;
+}
+
+.color-blocks > div {
+  background: var(--c, var(--sand));
+}
+
+.color-comp {
+  position: relative;
+}
+
+.color-overlay {
+  padding: var(--space-sm) var(--gutter);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  justify-items: start;
+}
+
+.color-overlay .kicker {
+  color: var(--paper);
+}
+
+.color-word {
+  color: var(--ink);
+}
+
+.doodle-color-wiggle {
+  top: 30%;
+  right: 5%;
+  width: clamp(3.5rem, 11vw, 11rem);
+}
+
+/* Only shown on small screens; one cell per accent color. */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.swatches li {
+  background: var(--c);
+  aspect-ratio: 1;
+}
+
+/* 04 — typography (full-bleed red field) */
+.type-section {
+  position: relative;
+  background: var(--red);
+  color: var(--paper);
+  padding-block: var(--space-sm) var(--space);
+}
+
+.type-section .wrap {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.type-section .kicker {
+  color: var(--sand);
+}
+
+.type-word {
+  color: var(--paper);
+}
+
+.type-wordmark {
+  width: min(100%, 64rem);
+}
+
+.type-callout {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  width: 100%;
+}
+
+.type-callout .hand {
+  color: var(--paper);
+  rotate: -3deg;
+}
+
+.spec-card {
+  color: var(--ink);
+  padding: var(--space-sm);
+  display: grid;
+  gap: var(--text-gap);
+  max-width: 28rem;
+  justify-self: end;
+}
+
+/* Keep label + description on one line inside the card. */
+.spec-card .prose {
+  display: block;
+}
+
+.doodle-type-vase {
+  right: 2%;
+  top: 10%;
+  width: clamp(2.5rem, 6vw, 6rem);
+}
+
+/* 05 — pattern (full-bleed; crops in from the sides on small screens) */
+.pattern-band {
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+/* 06 — applications (paper-to-sand field) */
+.applications {
+  position: relative;
+  background: linear-gradient(var(--paper), var(--sand));
+  padding-block: var(--space-sm) var(--space);
+}
+
+.app-grid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.app-col {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.app-col img {
+  width: 100%;
+}
+
+.app-col .app-small {
+  width: min(55%, 14rem);
+}
+
+.doodle-app-vase {
+  top: -3%;
+  left: 34%;
+  width: clamp(3rem, 9vw, 9rem);
+}
+
+/* 07 — process + collaboration */
+.process-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.process-col {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+/* The icon cluster artwork is empty in its lower-right; pull the
+   next block up over that dead space on small screens. */
+.process-cluster {
+  margin-block-end: -16%;
+}
+
+.process-col img {
+  width: 100%;
+}
+
+.collab-note {
+  margin-block-start: var(--space-sm);
+}
+
+.collab-cols {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.collab-cols p {
+  line-height: 1.15;
+}
+
+/* Statement + colophon (one full-bleed sand field) */
+.statement-colophon {
+  position: relative;
+  background: var(--sand);
+  padding-block: var(--space);
+}
+
+.statement {
+  position: relative;
+}
+
+.statement h2 {
+  color: var(--ink);
+  /* Sized to sit alongside the oversized section headers — as large
+     as "THIS BRAND" can run without escaping the wrap. */
+  font-size: clamp(3.5rem, 14vw, 14rem);
+}
+
+.statement h2 .hand {
+  font-size: 0.85em;
+  color: var(--orange);
+}
+
+.statement .sign-off {
+  margin-block-start: var(--space-sm);
+  margin-inline: auto;
+  color: var(--red);
+  rotate: -4deg;
+  width: fit-content;
+}
+
+.studio-stamp {
+  margin-block-start: var(--space-sm);
+  margin-inline: auto;
+  width: clamp(5rem, 8vw, 8rem);
+}
+
+.doodle-pink-cup {
+  top: 48%;
+  right: 8%;
+  width: clamp(4rem, 11.5vw, 12rem);
+}
+
+.colophon dl {
+  display: grid;
+  gap: var(--space-sm);
+  border-block-start: var(--border);
+  padding-block-start: var(--space-sm);
+}
+
+.colophon dt {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red-deep);
+  margin-block-end: var(--text-gap);
+}
+
+.colophon dd {
+  line-height: 1.15;
+  max-width: 44em;
+}
+
+/* Next project */
+.next-project .kicker {
+  display: block;
+  margin-block-end: var(--space-sm);
+}
+
+.next-row {
+  display: grid;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.next-card {
+  display: block;
+  background: var(--sand);
+  aspect-ratio: 1 / 1;
+}
+
+/* Filled next-project card — image fill + label overlay. */
+.next-card--filled {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.next-card--filled img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.next-card__label {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1.1rem 1rem 0.9rem;
+  color: var(--paper);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55));
+}
+
+.next-arrow {
+  display: none;
+  background: var(--sand);
+  border-radius: 0.75rem 0.75rem 0.75rem 0.25rem;
+  padding: 0.35em 0.6em;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  margin-block-start: var(--space);
+  background: var(--sky-soft);
+  color: var(--ink);
+}
+
+/* Homepage's last module is a full-bleed sand field that should butt
+   straight against the footer — no cream gap. */
+.home ~ .site-footer {
+  margin-block-start: 0;
+}
+
+.footer-word {
+  font-size: clamp(3rem, 16.5vw, 16rem);
+  font-weight: 1000;
+  line-height: var(--leading-display);
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  text-align: center;
+  padding-block-start: var(--space-sm);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: var(--space-sm);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer-meta a {
+  text-decoration: none;
+}
+
+.footer-meta a:hover {
+  color: var(--paper);
+}
+
+/* ============================================================
+   Wider viewports
+   ============================================================ */
+@media (min-width: 48rem) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    width: auto;
+  }
+
+  .context-cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .identity-grid {
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-sm);
+  }
+
+  .identity-side {
+    grid-template-columns: 1fr;
+  }
+
+  .identity-2color {
+    grid-area: auto;
+    width: min(70%, 22rem);
+    justify-self: end;
+  }
+
+  .identity-angled {
+    grid-area: auto;
+    width: min(55%, 18rem);
+    justify-self: start;
+  }
+
+  .identity-side .note {
+    grid-column: auto;
+  }
+
+  .identity-word-row {
+    margin-block-start: var(--space);
+  }
+
+  /* Color system: the designed full-width layout replaces the
+     stacked mobile blocks. */
+  .color-img {
+    display: block;
+  }
+
+  .color-blocks,
+  .swatches {
+    display: none;
+  }
+
+  .pattern-band {
+    aspect-ratio: auto;
+  }
+
+  .app-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Stagger the columns so the scatter feels pinned up, not gridded. */
+  .app-col:nth-child(2) {
+    padding-block-start: var(--space-sm);
+  }
+
+  .app-col:nth-child(3) {
+    padding-block-start: var(--space);
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .process-col {
+    gap: var(--space-sm);
+  }
+
+  .process-cluster {
+    margin-block-end: 0;
+  }
+
+  .collab-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .next-row {
+    grid-template-columns: auto 1fr 1fr auto;
+  }
+
+  .next-arrow {
+    display: block;
+  }
+}
+
+/* ============================================================
+   HOMEPAGE
+   Shared primitives (buttons, eyebrows) first, then each module.
+   Mobile-first; the min-width block at the end handles wide screens.
+   ============================================================ */
+
+/* Uppercase section label — the ink-colored sibling of .kicker. */
+.eyebrow {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Pill button used across the homepage. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  width: fit-content;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 100vmax;
+  padding: 0.95em 1.7em;
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--red-deep);
+}
+
+.btn {
+  white-space: nowrap;
+}
+
+.home p {
+  line-height: 1.4;
+}
+
+/* ---- Hero ---------------------------------------------------
+   Mobile: two stacked ~square modules — text block, then floral. */
+.home-hero {
+  display: grid;
+}
+
+/* Mobile: a paper block — big heading, intro copy directly on the
+   cream (no card), button. The card only appears on desktop, where
+   the copy overlays the floral (see the min-width block). */
+.home-hero__text {
+  background: var(--paper);
+  display: grid;
+  align-items: center;
+  aspect-ratio: 1 / 1;   /* yields to content if the text is taller */
+  padding-block: var(--space-sm);
+}
+
+.home-hero__inner {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.home-hero__title {
+  font-size: clamp(2.75rem, 17vw, 8.5rem);
+  font-weight: 1000;
+  line-height: 0.9;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.home-hero__blurb {
+  color: var(--ink);
+  max-width: 40rem;
+  line-height: 1.45;
+}
+
+.home-hero__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* ---- Showcase: Client Work / Fine Art ---------------------- */
+.showcase {
+  display: grid;
+}
+
+.panel--client {
+  background: var(--sky-soft);
+}
+
+.panel--fineart {
+  background: var(--paper);
+}
+
+.panel__inner {
+  padding: var(--space-sm);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.panel__media {
+  width: 100%;
+}
+
+.panel__media--client {
+  max-width: 26rem;
+}
+
+.panel__media--fineart {
+  max-width: 24rem;
+}
+
+.panel__body {
+  display: grid;
+  gap: var(--text-gap);
+  max-width: 34rem;
+}
+
+.panel__title {
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  font-weight: 1000;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ---- Featured projects + Read my story --------------------- */
+.featured {
+  background: var(--sand);
+  padding-block: var(--space);
+}
+
+.project-grid {
+  margin-block-start: var(--space-sm);
+  display: grid;
+  gap: var(--space-sm) var(--gutter);
+  grid-template-columns: 1fr;
+}
+
+.project {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.project__thumb {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--paper);
+  border: var(--border);
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.project__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project__thumb:hover {
+  filter: brightness(0.97);
+}
+
+.project__name {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.project__tags {
+  font-weight: 700;
+}
+
+.project__desc {
+  max-width: 30em;
+}
+
+/* Read my story */
+.story {
+  margin-block-start: var(--space);
+  display: grid;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.story__portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.story__body {
+  display: grid;
+  gap: var(--text-gap);
+  justify-items: start;
+}
+
+.story__title {
+  font-size: clamp(1.75rem, 6.5vw, 3.25rem);
+  font-weight: 1000;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  max-width: 14em;
+}
+
+/* ============================================================
+   Homepage — wide screens
+   ============================================================ */
+@media (min-width: 48rem) {
+  /* Hero becomes a full-bleed floral background with overlaid text. */
+  .home-hero {
+    background: var(--hero-green) url("/images/home/hero-floral-web.webp") center / cover no-repeat;
+  }
+
+  .home-hero__text {
+    background: none;
+    aspect-ratio: auto;
+    padding-block: var(--space);
+  }
+
+  /* Over the floral, the intro copy sits in a pure-white card
+     (cream doesn't pop enough against the busy background here). */
+  .home-hero__blurb {
+    background: #fff;
+    padding: 1.25em 1.4em;
+  }
+
+  .home-hero__media {
+    display: none;
+  }
+
+  .showcase {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel__inner {
+    padding: clamp(2rem, 4vw, 4.5rem);
+    /* Label spans the top; image sits right, spanning the copy rows;
+       heading/text and button stack down the left. */
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm) var(--gutter);
+    align-items: start;
+  }
+
+  .panel .eyebrow {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .panel__media {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    justify-self: center;
+  }
+
+  .panel__body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .panel .btn {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .story {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space);
+  }
+}
+
+
+/* ============================================================
+   Shared — active nav state
+   ============================================================ */
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 2px;
+}
+
+/* ============================================================
+   About page
+   ============================================================ */
+
+/* Full-bleed photo band — three photos, no gutters; stacks on mobile. */
+.photo-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.photo-band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+/* Header block */
+.about-intro {
+  padding-block: var(--space) var(--space-sm);
+}
+
+.about-intro__title {
+  font-size: clamp(2.25rem, 7vw, 5.25rem);
+  font-weight: 1000;
+  line-height: 0.95;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  max-width: 16em;
+}
+
+.about-rule {
+  border: 0;
+  border-top: var(--border);
+  margin-block-start: var(--space-sm);
+}
+
+/* Body copy + focus card */
+.about-body {
+  padding-block-end: var(--space);
+  display: grid;
+  gap: var(--space);
+}
+
+.about-copy {
+  display: grid;
+  gap: var(--text-gap);
+}
+
+.about-copy__col {
+  display: grid;
+  gap: var(--text-gap);
+  align-content: start;
+}
+
+.about-copy p {
+  line-height: 1.5;
+  max-width: 34em;
+}
+
+/* Focus card — plain white window with a thin stroke and rounded corners. */
+.focus-card {
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  display: grid;
+}
+
+.focus-card__content {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.focus-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.focus-list li {
+  font-weight: 700;
+  font-size: clamp(1.0625rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.focus-rule {
+  border: 0;
+  border-top: var(--border);
+  margin: 0;
+  width: 100%;
+}
+
+.focus-tagline {
+  line-height: 1.4;
+  max-width: 22em;
+}
+
+/* About — wide screens */
+@media (min-width: 48rem) {
+  .photo-band {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-copy {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+  }
+}
+
+@media (min-width: 64rem) {
+  .about-body {
+    grid-template-columns: 2fr 1.3fr;
+    align-items: start;
+  }
+}
+
+/* ============================================================
+   Contact page — spare, lots of negative space
+   ============================================================ */
+.contact-body {
+  padding-block-end: var(--space);
+  display: grid;
+  gap: var(--space);
+}
+
+/* Intro sits at ~60% of the container on desktop; full width on mobile. */
+.contact-intro {
+  max-width: 42rem;
+  line-height: 1.5;
+}
+
+.contact-list {
+  display: grid;
+  gap: clamp(1.1rem, 3vw, 2rem);
+}
+
+/* Colophon-style label as the link itself — red, uppercase, tracked. */
+.contact-link {
+  display: inline-block;
+  width: fit-content;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--red-deep);
+}
+
+.contact-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.contact-location {
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Client Work index page
+   ============================================================ */
+
+/* Header fades from paper down into the sand project field. */
+.cw-hero {
+  background: var(--sand);
+  padding-block: var(--space) var(--space);
+}
+
+.cw-title {
+  margin: 0;
+}
+
+/* Intro sits in a narrow left column (~40% on desktop). */
+.cw-lead {
+  margin-block-start: var(--space-sm);
+  max-width: 30rem;
+  line-height: 1.5;
+}
+
+/* Project field — flat sand, abuts the hero seamlessly. */
+.cw-projects {
+  background: var(--sand);
+  padding-block-end: var(--space);
+}
+
+/* The first label's top margin would collapse out of the section (zero
+   top padding) and expose the cream page behind it — keep the sand flush
+   against the hero instead. */
+.cw-projects .cw-label:first-child {
+  margin-block-start: 0;
+}
+
+/* Space between project groups. */
+.cw-label {
+  margin-block-start: var(--space);
+}
+
+.cw-grid {
+  margin-block-start: var(--space-sm);
+  display: grid;
+  gap: var(--space-sm) var(--gutter);
+  grid-template-columns: 1fr;
+}
+
+/* Placeholder thumbnails (not yet clickable) — no hover affordance. */
+.project__thumb--soon {
+  cursor: default;
+}
+
+.project__thumb--soon:hover {
+  filter: none;
+}
+
+/* CTA block on paper. */
+.cw-cta {
+  background: var(--paper);
+  padding-block: var(--space);
+}
+
+.cw-cta__title {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+  font-weight: 1000;
+  line-height: 1.05;
+  letter-spacing: var(--track-display);
+  max-width: 13em;
+}
+
+.cw-cta__body {
+  margin-block-start: var(--space-sm);
+  display: grid;
+  gap: var(--text-gap);
+  justify-items: start;
+}
+
+.cw-cta__lead {
+  max-width: 40rem;
+  line-height: 1.5;
+}
+
+.cw-cta__sub {
+  font-weight: 700;
+}
+
+/* Client Work — wide screens */
+@media (min-width: 48rem) {
+  .cw-grid--three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .cw-grid--three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ============================================================
+   Señorita Drinks case study
+   ============================================================ */
+
+/* Hero — full-bleed product banner, then title block on paper. */
+.sen-hero__banner {
+  width: 100%;
+  object-fit: cover;
+}
+
+.sen-hero__intro {
+  padding-block: var(--space-sm) var(--space);
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.sen-hero__head {
+  display: grid;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.sen-hero__title {
+  font-size: clamp(3rem, 12vw, 9.5rem);
+  font-weight: 1000;
+  line-height: 0.9;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+.sen-hero__sub {
+  font-size: clamp(1.5rem, 4.5vw, 3.25rem);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.sen-hero__context {
+  max-width: 48rem;
+  line-height: 1.5;
+}
+
+/* Section wrapper + label/lead shared by Señorita sections. */
+.sen-section {
+  padding-block: var(--space-sm) var(--space);
+}
+
+.sen-label {
+  display: block;
+  margin-block-end: var(--space-sm);
+}
+
+.sen-lead {
+  max-width: 42rem;
+  line-height: 1.5;
+  margin-block-end: var(--space-sm);
+}
+
+/* 01 — product & packaging photo grid */
+.sen-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.sen-photo-grid img {
+  width: 100%;
+  aspect-ratio: 522 / 629;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .sen-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .sen-photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 02 — paid social: iPhone device + clickable statics
+   Mobile: device + arrows + swipe carousel. Web: click thumbnails. */
+.sen-ads {
+  margin-block-start: var(--space-sm);
+  display: grid;
+  gap: var(--space);
+  justify-items: center;
+}
+
+.sen-ads__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.sen-phone {
+  flex: none;
+  position: relative;
+  width: min(72vw, 16rem);
+}
+
+/* Realistic iPhone frame (transparent PNG with the full IG-story chrome
+   baked in). The screen is a transparent hole, so the ad sits BEHIND the
+   frame and shows through it. Hole rect (of the 584×1197 crop):
+   left 4.28% top 14.20% w 91.44% h 73.52% — ad is bled ~1% under the
+   chrome on every side so no transparent sliver can show. */
+.sen-phone__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sen-phone__img {
+  position: absolute;
+  left: 3.3%;
+  top: 13.3%;
+  width: 93.4%;
+  height: 75.4%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.sen-ads__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: var(--border);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.sen-ads__arrow:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Thumbnail grid (web control) */
+.sen-ads__grid {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.sen-ad {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.sen-ad img {
+  width: 100%;
+  aspect-ratio: 223 / 397;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.5rem;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: filter 0.15s ease, outline-color 0.15s ease;
+}
+
+.sen-ad:hover img {
+  filter: brightness(1.05);
+}
+
+.sen-ad[aria-pressed="true"] img {
+  outline-color: var(--ink);
+}
+
+/* Node marker — semi-transparent at rest, fills in when selected. */
+.sen-ad__node {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s ease;
+}
+
+.sen-ad__node::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.sen-ad[aria-pressed="true"] .sen-ad__node {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.sen-ad[aria-pressed="true"] .sen-ad__node::after {
+  background: var(--ink);
+}
+
+.sen-ads__hint {
+  font-size: var(--text-small);
+  opacity: 0.6;
+}
+
+.sen-ads__hint--web {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .sen-ads {
+    grid-template-columns: minmax(0, 18rem) 1fr;
+    column-gap: var(--space);
+    row-gap: var(--space-sm);
+    align-items: start;
+    justify-items: stretch;
+  }
+
+  .sen-ads__stage {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+  }
+
+  .sen-ads__arrow {
+    display: none; /* web uses thumbnails, not arrows */
+  }
+
+  .sen-phone {
+    width: 100%;
+  }
+
+  .sen-ads__grid {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sen-ads__hint--web {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .sen-ads__hint--mobile {
+    display: none;
+  }
+}
+
+/* 03 — email campaigns: framed window of auto-scrolling columns (web),
+   horizontal carousel (mobile). */
+.sen-emails__hint {
+  font-size: var(--text-small);
+  opacity: 0.6;
+  margin-block-start: var(--space-sm);
+}
+
+.sen-email-window {
+  margin-block-start: var(--space-sm);
+  display: none; /* web only; mobile uses the rail */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  height: clamp(30rem, 80vh, 48rem);
+  padding: 0.9rem;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.sen-email-col {
+  overflow: hidden;
+}
+
+.sen-email-col__track {
+  display: flex;
+  flex-direction: column;
+  animation: sen-marquee var(--dur, 50s) linear infinite;
+  will-change: transform;
+}
+
+.sen-email-col:hover .sen-email-col__track,
+.sen-email-window:focus-within .sen-email-col__track {
+  animation-play-state: paused;
+}
+
+/* margin (not flex gap) so the duplicated loop is seamless at -50% */
+.sen-email-col__track img {
+  width: 100%;
+  display: block;
+  margin-block-end: 0.9rem;
+  border-radius: 0.4rem;
+  box-shadow: 0 0.4rem 1rem -0.6rem rgba(0, 0, 0, 0.3);
+}
+
+@keyframes sen-marquee {
+  to { transform: translateY(-50%); }
+}
+
+/* Mobile carousel */
+.sen-email-rail-wrap {
+  margin-block-start: var(--space-sm);
+}
+
+.sen-email-rail {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-block-end: 0.5rem;
+}
+
+.sen-email-rail li {
+  flex: 0 0 82%;
+  scroll-snap-align: center;
+}
+
+.sen-email-rail img {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: var(--border);
+}
+
+.sen-email-rail__controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-block-start: var(--space-sm);
+}
+
+@media (min-width: 64rem) {
+  .sen-email-window {
+    display: grid;
+  }
+  .sen-email-rail-wrap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sen-email-col__track {
+    animation: none;
+  }
+}
+
+/* email "hover to pause" hint is web-only */
+.sen-emails__hint--web { display: none; }
+@media (min-width: 64rem) { .sen-emails__hint--web { display: block; } }
+
+/* 05 — web creative banner */
+.sen-banner {
+  width: 100%;
+  margin-block-start: var(--space-sm);
+  border-radius: var(--radius);
+}
+
+/* 06 — design system cards (2x2) */
+.sen-ds-grid {
+  margin-block-start: var(--space-sm);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+.sen-ds-grid img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 0.5rem 1.5rem -0.9rem rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 48rem) {
+  .sen-ds-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile centering fixes — §1 photos centered, §2 device + arrows fit and center */
+.sen-photo-grid {
+  justify-items: center;
+}
+.sen-photo-grid img {
+  max-width: 28rem; /* keep tall portraits from feeling edge-to-edge, centered */
+}
+.sen-ads__stage {
+  gap: 0.5rem;
+}
+.sen-phone {
+  width: min(62vw, 13rem);
+}
+@media (min-width: 64rem) {
+  .sen-phone {
+    width: 100%;
+  }
+  .sen-ads__stage {
+    gap: var(--space-sm);
+  }
+}
+
+/* Respect the Figma assets' own corners/strokes — remove the rounding
+   and shadows I'd added on exported asset images (keep device/window chrome). */
+.sen-banner,
+.sen-ds-grid img,
+.sen-ad img,
+.sen-email-rail img,
+.sen-email-col__track img {
+  border-radius: 0;
+  box-shadow: none;
+}
+.sen-email-rail img {
+  border: 0;
+}
+
+/* Center the design-system modules */
+.sen-ds-grid {
+  justify-items: center;
+}
+.sen-ds-grid img {
+  max-width: 40rem;
+}
+
+/* Hero banner: full wide on web; cropped squarer on mobile so the bottle
+   and variety pack read larger. */
+.sen-hero__banner {
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  object-position: center;
+}
+@media (min-width: 48rem) {
+  .sen-hero__banner {
+    aspect-ratio: auto;
+  }
+}
+
+/* Client Work page title — match the About page display sizing */
+.cw-title {
+  font-size: clamp(2.25rem, 7vw, 5.25rem);
+  font-weight: 1000;
+  line-height: 0.95;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Señorita 05 — Web headers carousel (arrows, swipe, dots)
+   ============================================================ */
+.sen-headers {
+  margin-block-start: var(--space-sm);
+  position: relative;
+}
+
+.sen-headers__viewport {
+  overflow: hidden;
+}
+
+.sen-headers__track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.sen-headers__slide {
+  flex: 0 0 100%;
+}
+
+/* Each breakpoint's slides share one aspect ratio (all wides 2000×754,
+   all portraits ~0.79), so full-width images keep an identical height —
+   no jump as you advance, and no fixed stage height needed. */
+.sen-headers__slide picture {
+  display: block;
+}
+
+.sen-headers__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sen-headers__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sen-headers__arrow--prev { left: 0.75rem; }
+.sen-headers__arrow--next { right: 0.75rem; }
+
+.sen-headers__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.sen-headers__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: var(--border);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sen-headers__dot[aria-current="true"] {
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sen-headers__track { transition: none; }
+}

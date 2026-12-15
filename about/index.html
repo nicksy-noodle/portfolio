@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Nicholas Naughton</title>
+  <meta name="description" content="Nicholas Naughton — designer, artist, and letterpress printer with 20 years between the studio and the production floor. Brand identity, packaging, and digital campaigns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght@9..144,400..600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="/">Nicholas Naughton</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="/client-work/">Client Work</a></li>
+          <li><a href="/#fine-art">Fine Art</a></li>
+          <li><a href="/about/" aria-current="page">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about" id="main">
+
+    <!-- Full-bleed photo band -->
+    <section class="photo-band" aria-label="Nicholas Naughton at work">
+      <img src="/images/about/photo-mural-1.webp" width="1356" height="1666"
+           alt="Nicholas kneeling in a hi-vis vest, painting an orange floral mural in a sunlit room">
+      <img src="/images/about/photo-mural-2.webp" width="1236" height="1667"
+           alt="Nicholas standing, brushing yellow paint onto a pink and green floral mural">
+      <img src="/images/about/photo-studio.webp" width="1250" height="1667"
+           alt="Nicholas seated in an armchair in his studio beside his black dog and framed prints">
+    </section>
+
+    <!-- Header block -->
+    <section class="about-intro wrap" aria-labelledby="about-title">
+      <h1 class="about-intro__title" id="about-title">I&rsquo;ve spent 20 years between the studio and the production floor.</h1>
+      <hr class="about-rule">
+    </section>
+
+    <!-- Body copy + focus card -->
+    <section class="about-body wrap" aria-label="About Nicholas Naughton">
+      <article class="about-copy">
+        <div class="about-copy__col">
+          <p>I&rsquo;m a designer. I&rsquo;m also an artist, a letterpress printer, and someone who taught printmaking at the university level for ten years. Most days I&rsquo;m a designer, because that&rsquo;s what I do every day and it&rsquo;s what people pay me for. But I&rsquo;ve stopped trying to separate any of it out.</p>
+          <p>The thing about a career like mine is that nothing gets replaced. I made etchings and woodcuts. I ran my printshop La Cucaracha Press making custom prints for chefs, designers, and agencies. I taught courses on nerdy technical printmaking stuff.</p>
+          <p>Eventually I ended up in Los Angeles and worked as a production designer and print manager at some of the best letterpress studios and binderies on the West Coast. I picked up brand identity, packaging, email marketing, campaign design, Figma, Illustrator, AI image generation, and most recently full-stack builds with Claude Code. Twenty years of building a tool box for myself, one skill at a time, none of them subtracted.</p>
+        </div>
+        <div class="about-copy__col">
+          <p>Today I work independently on brand identity, packaging, and digital campaigns for consumer brands in cannabis, wellness, food and beverage, and retail. I run The Good Job Studios with my wife and creative director Jemma Swatek. I&rsquo;m designing and building a Danish language learning app called Lingolingo for fun. I understand the problems inherent in AI itself, but since it is here I use it as a production partner or another tool rather than staying attached to how things worked before.</p>
+          <p>Most of the work still tracks back to drawing, to process, and to understanding what looks good and why. My process includes research, experimentation, converting sketches into digital facsimiles I can manipulate, and moving between many apps to get where I want to go. I&rsquo;m not precious about it. The point is using whatever tool gets me closer to good work for myself and my clients and collaborators.</p>
+        </div>
+      </article>
+
+      <aside class="focus-card" aria-label="What I focus on today">
+        <div class="focus-card__content">
+          <p class="eyebrow">Today I focus on:</p>
+          <ul class="focus-list">
+            <li>AI-Native Workflows</li>
+            <li>Full-Stack Shipping</li>
+            <li>Brand Identity</li>
+            <li>Packaging &amp; Print</li>
+            <li>Digital Campaigns</li>
+            <li>Illustration</li>
+          </ul>
+          <hr class="focus-rule">
+          <p class="focus-tagline">Craft-forward work for people who care how things get made.</p>
+          <a class="btn" href="/contact/">Contact me</a>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    navToggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
+      navToggle.setAttribute("aria-expanded", open);
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+
+  <footer class="site-footer" id="contact">
+    <p class="footer-word" aria-hidden="true">Naughton</p>
+    <div class="footer-meta wrap">
+      <p>&copy; 2026</p>
+      <a href="https://instagram.com/" rel="me">Instagram</a>
+    </div>
+  </footer>
+</body>
+</html>
