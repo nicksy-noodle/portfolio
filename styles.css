@@ -2073,3 +2073,242 @@ body.nav-open .site-nav ul {
 @media (prefers-reduced-motion: reduce) {
   .sen-headers__track { transition: none; }
 }
+
+/* ============================================================
+   Production Design — one-page portfolio (/production-design/)
+   Reuses shared tokens, header/footer, .eyebrow, .btn.
+   ============================================================ */
+.pd-hero,
+.pd-caps,
+.pd-diagram,
+.pd-work,
+.pd-cta {
+  /* full-bleed sections; explicit padding avoids margin-collapse seams */
+  padding-block: var(--space);
+}
+.pd-hero   { background: var(--sand); }
+.pd-caps   { background: var(--paper); }
+.pd-diagram{ background: var(--sand); }
+.pd-work   { background: var(--paper); }
+.pd-cta    { background: var(--sand); }
+
+/* Hero */
+.pd-title {
+  font-size: clamp(2.75rem, 11vw, 8rem);
+  font-weight: 1000;
+  line-height: 0.92;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  margin-block: 0.15em 0;
+}
+.pd-lead {
+  max-width: 44em;
+  line-height: 1.45;
+  margin-block-start: var(--space-sm);
+}
+.pd-stats {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.1em;
+  font-size: var(--text-small);
+  letter-spacing: var(--track-body);
+}
+.pd-stats li { display: flex; align-items: baseline; gap: 1.1em; }
+.pd-stats li + li::before {
+  content: "\00B7";
+  color: var(--red-deep);
+  margin-inline-end: 1.1em;
+  font-weight: 700;
+}
+.pd-stats strong { font-weight: 700; }
+.pd-hero .btn { margin-block-start: var(--space-sm); }
+.pd-rule {
+  border: 0;
+  border-top: var(--border);
+  margin-block-start: var(--space-sm);
+}
+
+/* Shared section bits */
+.pd-section-label { color: var(--red-deep); }
+.pd-h2 {
+  font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+  font-weight: 1000;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin-block: var(--text-gap) 0;
+  max-width: 18em;
+}
+
+/* Capabilities grid */
+.pd-cap-grid {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--space-sm);
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 1fr;
+}
+.pd-cap {
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.pd-cap h3 {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red-deep);
+  margin: 0;
+}
+.pd-cap p { margin: 0; line-height: 1.4; }
+
+/* Dieline anatomy diagram */
+.pd-diagram-note { max-width: 42em; line-height: 1.45; margin-block-start: var(--text-gap); }
+.pd-anatomy {
+  margin: var(--space-sm) 0 0;
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+}
+.pd-anatomy__svg { display: block; width: 100%; height: auto; }
+.pd-anatomy__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.4em;
+  margin-block-start: var(--space-sm);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid rgba(30,14,22,0.15);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+.pd-anatomy__legend span { display: inline-flex; align-items: center; gap: 0.5em; }
+.pd-anatomy__legend i {
+  width: 1.1em; height: 1.1em; border-radius: 3px; display: inline-block;
+}
+
+/* Selected work */
+.pd-project { margin-block-start: var(--space); }
+.pd-project:first-of-type { margin-block-start: var(--space-sm); }
+.pd-project__head { display: grid; gap: 0.5rem; max-width: 46em; }
+.pd-project__name {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 1000;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.pd-project__role {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red-deep);
+  margin: 0;
+}
+.pd-project__desc { margin: 0; line-height: 1.45; }
+
+.pd-grid {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 1fr;
+  margin-block-start: var(--space-sm);
+}
+.pd-grid--tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.pd-shot {
+  margin: 0;
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pd-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.pd-shot figcaption {
+  padding: 0.9rem 1rem 1rem;
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--charcoal);
+  border-block-start: 1px solid rgba(30,14,22,0.12);
+}
+.pd-more {
+  margin-block-start: var(--space-sm);
+  font-size: var(--text-small);
+  color: var(--charcoal);
+  letter-spacing: var(--track-body);
+}
+
+/* CTA */
+.pd-cta-copy { max-width: 40em; line-height: 1.45; margin-block: var(--space-sm) var(--space-sm); }
+
+/* ---- Production Design — wider screens ---- */
+@media (min-width: 37.5rem) {
+  .pd-grid--postcards { grid-template-columns: repeat(2, 1fr); }
+  .pd-grid--tags { grid-template-columns: repeat(2, minmax(0, 220px)); }
+}
+@media (min-width: 48rem) {
+  .pd-cap-grid { grid-template-columns: repeat(2, 1fr); }
+  .pd-grid--cartons { grid-template-columns: repeat(2, 1fr); }
+  .pd-grid--wraps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 60rem) {
+  .pd-grid--postcards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 64rem) {
+  .pd-cap-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Diagram — flat file vs. finished piece, two-up on web */
+.pd-flatfinish {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 1fr;
+  margin-block-start: var(--space-sm);
+  align-items: start;
+}
+.pd-flatfinish .pd-anatomy { margin-top: 0; }
+.pd-ff-label {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--red-deep);
+  margin: 0 0 0.75rem;
+}
+.pd-folded {
+  margin: 0;
+  background: #fff;
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+}
+.pd-folded__svg { display: block; width: 100%; height: auto; }
+.pd-folded figcaption {
+  margin-block-start: var(--space-sm);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid rgba(30,14,22,0.12);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--charcoal);
+}
+@media (min-width: 60rem) {
+  .pd-flatfinish { grid-template-columns: 1fr 1fr; }
+}
