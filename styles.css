@@ -2345,3 +2345,13 @@ body.nav-open .site-nav ul {
   object-fit: cover;
   object-position: center;
 }
+
+/* Disabled "Coming soon" button (non-link placeholder) */
+.btn--soon {
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.5;
+  border: var(--border);
+  cursor: default;
+  pointer-events: none;
+}
