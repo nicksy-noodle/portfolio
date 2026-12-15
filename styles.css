@@ -2312,3 +2312,36 @@ body.nav-open .site-nav ul {
 @media (min-width: 60rem) {
   .pd-flatfinish { grid-template-columns: 1fr 1fr; }
 }
+
+/* Production Design — sub-sections within a project + new grids */
+.pd-grid { align-items: start; }
+.pd-subhead {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: var(--space-sm) 0 0;
+}
+.pd-subhead + .pd-grid { margin-block-start: 0.85rem; }
+
+.pd-grid--cup { grid-template-columns: minmax(0, 300px); }
+
+@media (min-width: 37.5rem) {
+  .pd-grid--cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 48rem) {
+  .pd-grid--pouch { grid-template-columns: 1fr 1fr; }
+}
+
+/* Keep the sand CTA flush to the footer (no stray page-color band) */
+.pd ~ .site-footer { margin-block-start: 0; }
+
+/* Production Design — full-bleed header banner */
+.pd-banner {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 38vw, 560px);
+  object-fit: cover;
+  object-position: center;
+}
