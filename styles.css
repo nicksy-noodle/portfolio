@@ -2353,3 +2353,24 @@ body.nav-open .site-nav ul {
   cursor: default;
   pointer-events: none;
 }
+
+/* Production Design — equal-dimension product rows (crop to a shared square) */
+.pd-grid--equal img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Production Design — anatomy diagram as a real postcard example */
+.pd-anatomy--photo { max-width: 48rem; margin-inline: auto; }
+.pd-anatomy--photo .pd-anatomy__svg {
+  border-radius: calc(var(--radius) - 0.4rem);
+  overflow: hidden;
+}
+.pd-anatomy__cap {
+  margin-block-start: var(--space-sm);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid rgba(30,14,22,0.15);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--charcoal);
+}
