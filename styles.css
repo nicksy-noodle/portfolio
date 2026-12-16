@@ -2227,10 +2227,6 @@ body.nav-open .site-nav ul {
 
 .pd-shot {
   margin: 0;
-  background: #fff;
-  border: var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -2238,14 +2234,16 @@ body.nav-open .site-nav ul {
   display: block;
   width: 100%;
   height: auto;
-  background: #fff;
+}
+/* Hairline only where an image needs help standing out (white-ground files) */
+.pd-shot--line img {
+  border: 1px solid rgba(30,14,22,0.16);
 }
 .pd-shot figcaption {
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.65rem 0 0;
   font-size: var(--text-small);
   line-height: 1.35;
   color: var(--charcoal);
-  border-block-start: 1px solid rgba(30,14,22,0.12);
 }
 .pd-more {
   margin-block-start: var(--space-sm);

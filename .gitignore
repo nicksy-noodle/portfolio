@@ -4,3 +4,7 @@
 # Editor / tooling
 .claude/
 *.log
+
+# PDF export (not part of the site)
+/portfolio-print.html
+*.pdf
