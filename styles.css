@@ -2537,16 +2537,48 @@ body.nav-open .site-nav ul {
   margin-block-start: var(--space);
 }
 
+.jem-flip { display: grid; }
+.jem-flip img { grid-area: 1 / 1; visibility: hidden; }
+.jem-flip .is-on { visibility: visible; }
+
 .jem-motion img {
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
 
-/* Emails run very long; on phones each card shows the opening screen. */
+/* Mobile: one full-length email at a time; the arrows stay in reach while reading */
+.jem-email-rail .sen-email-rail {
+  align-items: flex-start;
+  overflow-y: hidden;
+  padding: 0;
+}
+
+.jem-email-rail li {
+  flex-basis: 100%;
+  scroll-snap-stop: always;
+}
+
 .jem-email-rail img {
-  aspect-ratio: 1 / 2;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.jem-email-rail .sen-email-rail__controls {
+  position: sticky;
+  inset-block-end: var(--space-sm);
+  align-items: center;
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: 0.4rem;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.jem-email-count {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
 }
 
 .jem-next {
@@ -2568,6 +2600,10 @@ body.nav-open .site-nav ul {
   .jem-identity { grid-template-columns: 2.5fr 1fr; gap: var(--space); }
   .jem-labels,
   .jem-next__row { grid-template-columns: 1fr 1fr; }
+  /* Mobile reads photo, label throughout; side by side, the middle pair flips */
+  .jem-pairs li:nth-child(4) { order: 1; }
+  .jem-pairs li:nth-child(3) { order: 2; }
+  .jem-pairs li:nth-child(n + 5) { order: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
