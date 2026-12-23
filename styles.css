@@ -1248,7 +1248,7 @@ body.nav-open .site-nav ul {
   }
 
   .project-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .story {
@@ -2373,4 +2373,202 @@ body.nav-open .site-nav ul {
   font-size: var(--text-small);
   line-height: 1.4;
   color: var(--charcoal);
+}
+
+/* ============================================================
+   Jem! Los Angeles case study
+   The page swaps in the brand's own grounds by overriding tokens.
+   ============================================================ */
+.jem-page {
+  --paper: #f7f2ee;
+  --sand: #efe6dd;
+}
+
+.jem {
+  overflow-x: clip;
+}
+
+.jem-hero__banner {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.jem-hero__intro {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-sm);
+}
+
+.jem-hero__intro .sen-lead {
+  margin-block-start: var(--space-sm);
+}
+
+.jem-hero__title {
+  font-size: clamp(2.5rem, 14.6vw, 14.8rem);
+  font-weight: 1000;
+  line-height: 0.78;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  margin-block-start: var(--space-sm);
+}
+
+/* Line drawing sits behind the title and runs down past the intro. */
+.jem-hero__jeans {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 36%;
+}
+
+/* Keep small text clear of the drawing. */
+.jem-hero__intro .kicker { max-width: 58%; }
+.jem-hero__intro .tags li { background: var(--paper); }
+
+.jem-section {
+  padding-block: var(--space);
+}
+
+.jem-identity {
+  display: grid;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.jem-identity__logo {
+  width: 100%;
+}
+
+/* Sand band with a wavy top and bottom edge. */
+.jem-band {
+  --wave: clamp(1rem, 2.2vw, 2.6rem);
+  position: relative;
+  background: var(--sand);
+  margin-block: var(--wave);
+}
+
+.jem-band::before,
+.jem-band::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--wave);
+  background: var(--sand);
+  -webkit-mask: url("/images/jem/wave.svg") repeat-x center / auto 100%;
+  mask: url("/images/jem/wave.svg") repeat-x center / auto 100%;
+}
+
+/* 1px overlap hides the seam between wave and band */
+.jem-band::before { inset-block-end: calc(100% - 1px); }
+.jem-band::after { inset-block-start: calc(100% - 1px); transform: scaleY(-1); }
+
+.jem-labels {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.jem-labels img {
+  width: 100%;
+}
+
+/* 03 — slider */
+.jem-slider__track {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.jem-slider__track::-webkit-scrollbar { display: none; }
+
+.jem-slider__track li {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.jem-slider__track img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(85svh, 61rem);
+  margin-inline: auto;
+}
+
+.jem-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-sm);
+}
+
+.jem-slider__controls .sen-ads__arrow {
+  display: grid;
+}
+
+.jem-slider__controls .sen-headers__dots {
+  margin: 0;
+}
+
+/* 04 — emails: unframed window, neighbouring columns run opposite ways */
+.jem-email-window {
+  grid-template-columns: repeat(3, 1fr);
+  height: clamp(36rem, 90vh, 62rem);
+}
+
+.jem-email-window .sen-email-col__track {
+  --dur: 240s;
+}
+
+.jem-email-window .sen-email-col:nth-child(even) .sen-email-col__track {
+  animation-direction: reverse;
+}
+
+.jem-email-window img {
+  height: auto;
+}
+
+/* Motion pair under the emails, on one shared shape */
+.jem-motion {
+  margin-block-start: var(--space);
+}
+
+.jem-motion img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* Emails run very long; on phones each card shows the opening screen. */
+.jem-email-rail img {
+  aspect-ratio: 1 / 2;
+  object-fit: cover;
+  object-position: top;
+}
+
+.jem-next {
+  background: var(--sand);
+  padding-block: var(--space);
+}
+
+.jem-next__row {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.jem ~ .site-footer {
+  margin-block-start: 0;
+}
+
+@media (min-width: 48rem) {
+  .jem-hero__banner { aspect-ratio: 24 / 13; }
+  .jem-identity { grid-template-columns: 2.5fr 1fr; gap: var(--space); }
+  .jem-labels,
+  .jem-next__row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jem-slider__track { scroll-behavior: auto; }
 }
