@@ -788,6 +788,7 @@ body.nav-open .site-nav ul {
 /* Filled next-project card — image fill + label overlay. */
 .next-card--filled {
   position: relative;
+  border: var(--border); /* keeps cream artwork from fading into the page */
   overflow: hidden;
   text-decoration: none;
 }
