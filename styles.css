@@ -961,7 +961,7 @@ body.nav-open .site-nav ul {
   }
 
   .next-row {
-    grid-template-columns: auto 1fr 1fr auto;
+    grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
   }
 
   .next-arrow {
@@ -2599,7 +2599,7 @@ body.nav-open .site-nav ul {
   .jem-hero__banner { aspect-ratio: 24 / 13; }
   .jem-identity { grid-template-columns: 2.5fr 1fr; gap: var(--space); }
   .jem-labels,
-  .jem-next__row { grid-template-columns: 1fr 1fr; }
+  .jem-next__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* Mobile reads photo, label throughout; side by side, the middle pair flips */
   .jem-pairs li:nth-child(4) { order: 1; }
   .jem-pairs li:nth-child(3) { order: 2; }
@@ -2792,6 +2792,11 @@ body.nav-open .site-nav ul {
 }
 
 .inc-band .sen-ads__hint,
+/* Off-white window so the mint emails stand apart from their frame */
+.inc-color .sen-email-window {
+  background: #fdfaf3;
+}
+
 .inc-band .sen-emails__hint {
   opacity: 0.85;
 }
