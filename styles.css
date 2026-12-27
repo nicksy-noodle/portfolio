@@ -2623,6 +2623,7 @@ body.nav-open .site-nav ul {
 
 .inc-story img {
   aspect-ratio: 1;
+  object-fit: cover;
 }
 
 /* 18 statics: six across, three down beside the phone */
@@ -2727,7 +2728,7 @@ body.nav-open .site-nav ul {
   --paper: var(--inc-green);
 }
 .inc-band--yellow { --band: var(--inc-yellow); --title: var(--inc-green); }
-.inc-band--night { --band: var(--inc-night); --title: var(--inc-lemon); --ink: #ffffff; }
+.inc-band--night { --band: var(--inc-night); --title: var(--inc-lemon); --ink: #ffffff; --paper: var(--inc-night); }
 .inc-band--fresh { --band: #a1e4ca; --title: var(--inc-green); }
 
 .inc-title {
@@ -2899,7 +2900,7 @@ body.nav-open .site-nav ul {
 
 /* Image slider: one image plus a peek on mobile, three across on web */
 .sen-slider {
-  --per-view: 1.15;
+  --per-view: 1; /* phones: one whole image at a time, no peek */
   --gap: 1rem;
 }
 
@@ -2952,6 +2953,11 @@ body.nav-open .site-nav ul {
     overflow: visible;
   }
   .sen-slider--grid .sen-slider__controls { display: none; }
+}
+
+.sen-slider--photos img {
+  aspect-ratio: 522 / 629;
+  object-fit: cover;
 }
 
 .sen-slider--merch {

@@ -65,7 +65,8 @@
         <p class="sen-lead">Ten-plus products, each with its own color world. I concept and art direct each scene, from casting and set to lighting and color, then composite real 3D product renders in Photoshop and Figma so every label and gummy is accurate.</p>
         <img class="inc-sticker" src="/images/incredibles/brand/sticker-peach.webp" width="640" height="488" alt="">
       </div>
-      <ul class="sen-photo-grid">
+      <div class="sen-slider sen-slider--grid sen-slider--photos">
+      <ul class="sen-slider__track" role="list" tabindex="0" aria-label="Product and lifestyle images">
         <li><img src="/images/incredibles/story-1.webp" width="1044" height="1258" loading="lazy" alt="Two glamorous older women in sunglasses at a terrazzo bar table with a Snoozzzeberry pouch"></li>
         <li><img src="/images/incredibles/story-2.webp" width="1044" height="1258" loading="lazy" alt="Tattooed hand rising out of beach sand holding a peanut butter cup at sunset, a couple watching the sun go down behind it"></li>
         <li><img src="/images/incredibles/story-3.webp" width="1044" height="1258" loading="lazy" alt="Hand playing checkers with gummies on a glossy neon-pink table beside two gummy pouches"></li>
@@ -79,6 +80,11 @@
         <li><img src="/images/incredibles/story-11.webp" width="1044" height="1258" loading="lazy" alt="Incredibles pouches and chocolate bars in a snowy night scene with a birch tree and a tiny deer"></li>
         <li><img src="/images/incredibles/story-12.webp" width="1044" height="1258" loading="lazy" alt="Sugared gummies stacked in a tower against blue and coral"></li>
       </ul>
+        <div class="sen-slider__controls">
+          <button class="sen-ads__arrow" type="button" data-step="-1" aria-label="Previous image">&larr;</button>
+          <button class="sen-ads__arrow" type="button" data-step="1" aria-label="Next image">&rarr;</button>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -206,7 +212,8 @@
         <source media="(min-width: 48rem)" srcset="/images/incredibles/headers/seven-reasons.webp" width="1460" height="822">
         <img class="inc-header" src="/images/incredibles/headers/sleep-narrow.webp" width="945" height="1201" loading="lazy" alt="Sleep campaign web header with two Snoozzzierberry pouches floating over the moon">
       </picture>
-      <ul class="sen-photo-grid inc-story">
+      <div class="sen-slider sen-slider--grid inc-story">
+      <ul class="sen-slider__track" role="list" tabindex="0" aria-label="Sleep story web images">
         <li><img src="/images/incredibles/listicle/slide-1.webp" width="900" height="900" loading="lazy" alt="Scattered sleep aids on the surface of a yellow moon"></li>
         <li><img src="/images/incredibles/listicle/slide-2.webp" width="900" height="900" loading="lazy" alt="Spilled melatonin bottle on the moon"></li>
         <li><img src="/images/incredibles/listicle/slide-3.webp" width="900" height="900" loading="lazy" alt="Red flip clock crashed into the moon, reading 4:00 AM"></li>
@@ -214,6 +221,11 @@
         <li><img src="/images/incredibles/listicle/slide-5.webp" width="900" height="900" loading="lazy" alt="Snoozzzierberry pouch beside a flag reading ZZZZ"></li>
         <li><img src="/images/incredibles/listicle/slide-6.webp" width="900" height="900" loading="lazy" alt="Snoozzzierberry pouch surrounded by five-star reviews"></li>
       </ul>
+        <div class="sen-slider__controls">
+          <button class="sen-ads__arrow" type="button" data-step="-1" aria-label="Previous image">&larr;</button>
+          <button class="sen-ads__arrow" type="button" data-step="1" aria-label="Next image">&rarr;</button>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -345,6 +357,23 @@
       const next = (emailAt() + Number(b.dataset.rail) + emails.length) % emails.length;
       rail.scrollTo({ left: next * step(), behavior: "smooth" });
     }));
+
+    // 01, 04 — image sliders: arrows move one image and wrap at the ends; swipe is native
+    document.querySelectorAll(".sen-slider").forEach((slider) => {
+      const track = slider.querySelector(".sen-slider__track");
+      slider.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [a, b] = track.children;
+          const step = b.offsetLeft - a.offsetLeft;
+          const max = track.scrollWidth - track.clientWidth;
+          const dir = Number(btn.dataset.step);
+          let left = track.scrollLeft + dir * step;
+          if (dir > 0 && track.scrollLeft >= max - 2) left = 0;
+          if (dir < 0 && track.scrollLeft <= 2) left = max;
+          track.scrollTo({ left });
+        });
+      });
+    });
   </script>
 
   <footer class="site-footer" id="contact">
