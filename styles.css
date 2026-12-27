@@ -1249,7 +1249,7 @@ body.nav-open .site-nav ul {
   }
 
   .project-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .story {
@@ -2608,4 +2608,202 @@ body.nav-open .site-nav ul {
 
 @media (prefers-reduced-motion: reduce) {
   .jem-slider__track { scroll-behavior: auto; }
+}
+
+/* Incredibles case study: shares the Señorita modules */
+.incredibles .sen-hero__banner {
+  object-position: 80% center; /* keeps the pouch in the mobile crop */
+}
+
+.inc-header {
+  width: 100%;
+  height: auto;
+  margin-block-end: var(--space-sm);
+}
+
+.inc-story img {
+  aspect-ratio: 1;
+}
+
+/* 18 statics: six across, three down beside the phone */
+@media (min-width: 64rem) {
+  .incredibles .sen-ads__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* ============================================================
+   Incredibles, brand-color version
+   Each section is a flavor-colored band with the wavy edge from
+   the brand's emails.
+   ============================================================ */
+.inc-color {
+  --ink: #09201a;
+  --paper: #e3f9f2;
+  --sand: #c5eedf;
+  --red-deep: #005b4c;
+  --inc-green: #005b4c;
+  --inc-pink: #f7b9d4;
+  --inc-yellow: #f7cd46;
+  --inc-lemon: #fdf382;
+  --inc-night: #21185f;
+}
+
+.inc-hero {
+  background: #c5eedf;
+}
+
+.inc-hero__photo {
+  width: 100%;
+  height: auto;
+}
+
+.inc-hero__text {
+  display: grid;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  padding-block-start: var(--space-sm);
+}
+
+/* Web: name sits in the open sky on the left of the photo */
+@media (min-width: 48rem) {
+  .inc-hero {
+    display: grid;
+  }
+
+  .inc-hero > * {
+    grid-area: 1 / 1;
+  }
+
+  .inc-hero__text {
+    align-self: center;
+    padding-block-start: 0;
+    color: #ffffff;
+  }
+
+  .inc-hero__text .sen-hero__title {
+    font-size: clamp(3rem, 8.6vw, 9.5rem);
+  }
+
+  .inc-hero__text .sen-hero__sub {
+    font-size: clamp(1.5rem, 3vw, 3.25rem);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .inc-hero + .inc-band {
+    padding-block-start: var(--space-sm);
+  }
+
+  .inc-hero + .inc-band::before {
+    content: none; /* same mint above and below, no edge needed */
+  }
+}
+
+.inc-band {
+  position: relative;
+  padding-block: var(--space);
+  background-color: var(--band);
+  color: var(--ink);
+  --border: 1.5px solid var(--ink); /* re-resolve against the band's ink */
+}
+
+/* Wavy top edge, drawn in the band's own color over the one above */
+.inc-band::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(100% - 4px);
+  height: clamp(12px, 1.6vw, 22px);
+  background-color: var(--band);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 141.46 22'%3E%3Cpath d='M0 17C35.37 17 35.37 1 70.73 1S106.1 17 141.46 17V19.5H0Z'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+}
+
+.inc-band--mint { --band: #c5eedf; }
+.inc-band--pink { --band: var(--inc-pink); --title: var(--inc-green); }
+.inc-band--green {
+  --band: var(--inc-green);
+  --title: var(--inc-pink);
+  --ink: #e3f9f2;
+  --paper: var(--inc-green);
+}
+.inc-band--yellow { --band: var(--inc-yellow); --title: var(--inc-green); }
+.inc-band--night { --band: var(--inc-night); --title: var(--inc-lemon); --ink: #ffffff; }
+.inc-band--fresh { --band: #a1e4ca; --title: var(--inc-green); }
+
+.inc-title {
+  font-size: clamp(2.4rem, 8vw, 7.5rem);
+  font-weight: 1000;
+  line-height: 0.88;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--title);
+  margin-block-end: var(--space-sm);
+}
+
+/* Section number in the brand's gummy oval */
+.inc-num {
+  display: block;
+  width: fit-content;
+  margin-block-end: 1.25rem;
+  padding: 0.55em 0.9em;
+  border-radius: 48% / 50%;
+  background: var(--title);
+  color: var(--band);
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0;
+  rotate: -6deg;
+}
+
+.inc-intro,
+.inc-lead {
+  display: grid;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.inc-lead {
+  margin-block-end: var(--space-sm);
+}
+
+.inc-lead .sen-lead {
+  margin: 0;
+}
+
+.inc-lead .sen-lead + .sen-lead {
+  margin-block-start: 1em;
+}
+
+.inc-sticker {
+  width: clamp(9rem, 22vw, 17rem);
+  height: auto;
+  rotate: 8deg;
+  justify-self: end;
+}
+
+.inc-intro .tags {
+  margin-block: 0 var(--space-sm);
+}
+
+/* Selected-ad marker stays dark on its white circle */
+.inc-band--green .sen-ad[aria-pressed="true"] .sen-ad__node::after {
+  background: var(--inc-green);
+}
+
+.inc-band .sen-ads__hint,
+.inc-band .sen-emails__hint {
+  opacity: 0.85;
+}
+
+.inc-color .site-footer {
+  margin-block-start: 0;
+}
+
+@media (min-width: 48rem) {
+  .inc-intro,
+  .inc-lead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space);
+  }
 }
