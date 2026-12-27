@@ -2791,12 +2791,12 @@ body.nav-open .site-nav ul {
   background: var(--inc-green);
 }
 
-.inc-band .sen-ads__hint,
 /* Off-white window so the mint emails stand apart from their frame */
 .inc-color .sen-email-window {
   background: #fdfaf3;
 }
 
+.inc-band .sen-ads__hint,
 .inc-band .sen-emails__hint {
   opacity: 0.85;
 }
@@ -2810,5 +2810,215 @@ body.nav-open .site-nav ul {
   .inc-lead {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space);
+  }
+}
+
+/* ============================================================
+   Señorita, brand-color version
+   Each section fades from a can color into cream.
+   ============================================================ */
+.sen-color {
+  --ink: #232121;
+  --paper: #fbf9f3;
+  --sand: #f5f0df;
+}
+
+.sen-band {
+  position: relative;
+  padding-block: var(--space);
+  background: linear-gradient(var(--angle, 180deg), var(--flavor), var(--paper) 88%);
+  color: var(--ink);
+  --border: 1.5px solid var(--ink);
+}
+
+.sen-band--ranch { --flavor: #7cc3e8; }
+.sen-band--paloma { --flavor: #ee7f80; }
+.sen-band--mango { --flavor: #f8b04f; }
+.sen-band--lime { --flavor: #b5dc72; }
+.sen-band--golf { --flavor: #86bda6; } /* the merch cap's green */
+
+.sen-band--quickies { --flavor: #f59cc2; }
+
+.sen-band--mesh {
+  background:
+    radial-gradient(ellipse at 0% 0%, #f08a72, #f08a7200 60%),
+    radial-gradient(ellipse at 100% 0%, #8ccbea, #8ccbea00 50%),
+    radial-gradient(ellipse at 0% 100%, #b5dc72, #b5dc7200 60%),
+    radial-gradient(ellipse at 100% 100%, #f8a850, #f8a85000 60%),
+    #fbe3ae;
+}
+
+.sen-band--night {
+  --ink: #fbf9f3;
+  --paper: #232121;
+  background: #232121;
+}
+
+.sen-band__title {
+  margin-block-end: var(--space-sm);
+  font-size: clamp(2.4rem, 8vw, 7.5rem);
+  font-weight: 1000;
+  line-height: 0.88;
+  letter-spacing: var(--track-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Section number in the brand's starburst badge */
+.sen-band__num {
+  display: grid;
+  place-items: center;
+  width: 3.2em;
+  aspect-ratio: 1;
+  margin-block-end: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: 0;
+  rotate: -8deg;
+  clip-path: polygon(100.0% 50.0%, 91.5% 56.6%, 97.6% 65.5%, 87.4% 69.1%, 90.5% 79.4%, 79.7% 79.7%, 79.4% 90.5%, 69.1% 87.4%, 65.5% 97.6%, 56.6% 91.5%, 50.0% 100.0%, 43.4% 91.5%, 34.5% 97.6%, 30.9% 87.4%, 20.6% 90.5%, 20.3% 79.7%, 9.5% 79.4%, 12.6% 69.1%, 2.4% 65.5%, 8.5% 56.6%, 0.0% 50.0%, 8.5% 43.4%, 2.4% 34.5%, 12.6% 30.9%, 9.5% 20.6%, 20.3% 20.3%, 20.6% 9.5%, 30.9% 12.6%, 34.5% 2.4%, 43.4% 8.5%, 50.0% 0.0%, 56.6% 8.5%, 65.5% 2.4%, 69.1% 12.6%, 79.4% 9.5%, 79.7% 20.3%, 90.5% 20.6%, 87.4% 30.9%, 97.6% 34.5%, 91.5% 43.4%);
+}
+
+.sen-band--night dt {
+  color: #f8b04f;
+}
+
+/* Hide the white corners baked into the card exports, outside their stroke */
+.sen-band--mesh .sen-ds-grid img {
+  border-radius: 2.2% / 2.6%;
+}
+
+.sen-color .sen-email-window {
+  background: var(--paper);
+}
+
+.sen-color .site-footer {
+  margin-block-start: 0;
+}
+
+/* Image slider: one image plus a peek on mobile, three across on web */
+.sen-slider {
+  --per-view: 1.15;
+  --gap: 1rem;
+}
+
+.sen-slider__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.sen-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.sen-slider__track li {
+  scroll-snap-align: start;
+}
+
+.sen-slider__track img {
+  width: 100%;
+  height: auto;
+}
+
+.sen-slider__controls .sen-ads__arrow {
+  display: grid; /* the ad arrows are hidden on web; these stay */
+}
+
+.sen-slider__controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-block-start: var(--space-sm);
+}
+
+@media (min-width: 48rem) {
+  .sen-slider { --per-view: 2; --gap: var(--space-sm); }
+}
+
+@media (min-width: 64rem) {
+  .sen-slider { --per-view: 3; }
+
+  /* Web: these show every image as a grid, so no arrows needed */
+  .sen-slider--grid .sen-slider__track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--per-view), minmax(0, 1fr));
+    overflow: visible;
+  }
+  .sen-slider--grid .sen-slider__controls { display: none; }
+}
+
+.sen-slider--merch {
+  margin-block-start: var(--space-sm);
+}
+
+.sen-slider--merch img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Golf ads: phone mockup on mobile, five across on web */
+.sen-golf-row {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .sen-ads--phone-only {
+    display: none;
+  }
+
+  .sen-golf-row {
+    display: block;
+  }
+
+  .sen-golf-row ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .sen-golf-row img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sen-slider__track { scroll-behavior: auto; }
+}
+
+/* Flavor series: the email GIF beside the four statics it became */
+.sen-flavors {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.sen-flavors__gif {
+  display: grid;
+  place-items: center;
+  background: #f7f0de;
+}
+
+.sen-flavors__gif img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 64rem) {
+  .sen-flavors {
+    --gap: clamp(1rem, 2vw, 2rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .sen-slider--flavors {
+    --per-view: 2;
+    --gap: inherit;
   }
 }
