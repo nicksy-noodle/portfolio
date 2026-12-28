@@ -8,3 +8,7 @@
 # PDF export (not part of the site)
 /portfolio-print.html
 *.pdf
+
+# Drafts: previewed locally, not published
+fine-art/
+images/fine-art/

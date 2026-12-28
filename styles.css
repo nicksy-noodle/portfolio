@@ -145,6 +145,7 @@ a:focus-visible {
 
 .skip-link {
   position: absolute;
+  z-index: 10;
   left: var(--gutter);
   top: 0.5rem;
   padding: 0.5em 1em;
@@ -1043,15 +1044,45 @@ body.nav-open .site-nav ul {
 
 /* ---- Hero ---------------------------------------------------
    Mobile: two stacked ~square modules — text block, then floral. */
+/* The Cosmos carving fills the first two rows, the shared header and the
+   hero, however tall they are. main steps aside so its sections join the grid. */
+.home-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.home-page .home {
+  display: contents;
+}
+
+.home-page::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / 2;
+  background: #ece8d4 url("/images/home/hero-cosmos-mobile.webp") center / cover no-repeat;
+}
+
+.home-page .site-header {
+  grid-area: 1 / 1;
+}
+
+.home-page .home-hero {
+  grid-area: 2 / 1;
+}
+
+.home-page .site-header,
+.home-page .home-hero {
+  position: relative; /* above the carving */
+}
+
 .home-hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Mobile: a paper block — big heading, intro copy directly on the
    cream (no card), button. The card only appears on desktop, where
    the copy overlays the floral (see the min-width block). */
 .home-hero__text {
-  background: var(--paper);
   display: grid;
   align-items: center;
   aspect-ratio: 1 / 1;   /* yields to content if the text is taller */
@@ -1060,6 +1091,7 @@ body.nav-open .site-nav ul {
 
 .home-hero__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
   justify-items: start;
 }
@@ -1072,9 +1104,15 @@ body.nav-open .site-nav ul {
   text-transform: uppercase;
 }
 
+.home-hero__blurb p + p {
+  margin-block-start: 0.6em;
+}
+
 .home-hero__blurb {
-  color: var(--ink);
-  max-width: 40rem;
+  max-width: 39rem;
+  padding: 1.5em;
+  background: var(--ink);
+  color: var(--paper);
   line-height: 1.45;
 }
 
@@ -1084,56 +1122,139 @@ body.nav-open .site-nav ul {
   object-fit: cover;
 }
 
-/* ---- Showcase: Client Work / Fine Art ---------------------- */
-.showcase {
+/* ---- Fine art: text, then a full-bleed carving ------------- */
+.fineart {
   display: grid;
-}
-
-.panel--client {
-  background: var(--sky-soft);
-}
-
-.panel--fineart {
   background: var(--paper);
 }
 
-.panel__inner {
-  padding: var(--space-sm);
-  display: grid;
-  gap: var(--space-sm);
-  align-content: start;
-}
-
-.panel__media {
-  width: 100%;
-}
-
-.panel__media--client {
-  max-width: 26rem;
-}
-
-.panel__media--fineart {
-  max-width: 24rem;
-}
-
-.panel__body {
+.fineart__body {
   display: grid;
   gap: var(--text-gap);
-  max-width: 34rem;
+  align-content: center;
+  justify-items: start;
+  padding: var(--space) var(--gutter);
+}
+
+.fineart__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Running "Coming soon" band under the text and image. Two identical
+   groups slide by exactly one group, so the loop has no seam. */
+.marquee {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: 0.625rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 100s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  flex: none;
+}
+
+.marquee__group span {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1rem, 1.4vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.marquee__group span::after {
+  content: "";
+  width: 1.25em;
+  aspect-ratio: 1;
+  margin-inline: 1.5em;
+  background: url("/images/home/blossom-1.webp") center / contain no-repeat;
+}
+
+/* Five blossoms from Plume 2, taking turns */
+.marquee__group span:nth-child(5n + 2)::after { background-image: url("/images/home/blossom-3.webp"); }
+.marquee__group span:nth-child(5n + 3)::after { background-image: url("/images/home/blossom-5.webp"); }
+.marquee__group span:nth-child(5n + 4)::after { background-image: url("/images/home/blossom-2.webp"); }
+.marquee__group span:nth-child(5n + 5)::after { background-image: url("/images/home/blossom-4.webp"); }
+
+/* Version 2: red band, every "Coming soon" in a different cut */
+.marquee--red {
+  background: var(--red);
+  padding-block: 0.875rem;
+}
+
+.marquee--red svg {
+  display: block;
+  height: clamp(1.25rem, 2vw, 2rem);
+  fill: currentColor;
+}
+
+.marquee--red .marquee__group span::after {
+  width: clamp(1.25rem, 2vw, 2rem);
+  margin-inline: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.marquee--quiet { padding-block: 0.4rem; }
+.marquee--quiet .marquee__group span { font-size: clamp(0.9375rem, 1.2vw, 1.125rem); }
+
+/* Skills band: words take turns in the brand colors, blossoms stay cream */
+.marquee--skills { padding-block: clamp(1.25rem, 2.75vw, 2.75rem); }
+.marquee--skills svg { height: clamp(2.25rem, 4.75vw, 4.75rem); }
+.marquee--skills .marquee__track { animation-duration: 100s; }
+.marquee--skills .marquee__group span::after { margin-inline: clamp(1.25rem, 2.25vw, 2.5rem); }
+.marquee--skills .marquee__group span:nth-child(3n + 2) svg,
+.marquee--skills .marquee__group span:last-child svg { color: #f7cd46; }
+.marquee--skills .marquee__group span:nth-child(3n + 3) svg { color: #ffc9de; }
+
+/* Black band option: room for a fourth color */
+.marquee--ink { background: var(--ink); }
+.marquee--ink .marquee__group span:nth-child(5) svg,
+.marquee--ink .marquee__group span:nth-child(8) svg { color: var(--sky); }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
 }
 
 .panel__title {
-  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  font-size: clamp(1.75rem, 6.5vw, 3.25rem);
   font-weight: 1000;
-  line-height: 0.95;
+  line-height: 0.98;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
-/* ---- Featured projects + Read my story --------------------- */
+/* ---- Featured projects + perfect kind of work --------------------- */
 .featured {
-  background: var(--sand);
+  background: var(--green);
+  color: var(--paper);
   padding-block: var(--space);
+}
+
+.featured .eyebrow {
+  color: inherit;
 }
 
 .project-grid {
@@ -1156,6 +1277,10 @@ body.nav-open .site-nav ul {
   border: var(--border);
   text-decoration: none;
   transition: filter 0.15s ease;
+}
+
+.featured .project__thumb {
+  border: 0; /* the green ground already frames them */
 }
 
 .project__thumb img {
@@ -1183,9 +1308,13 @@ body.nav-open .site-nav ul {
   max-width: 30em;
 }
 
-/* Read my story */
+/* Perfect kind of work */
+.story-band {
+  background: var(--sand);
+  padding-block: var(--space);
+}
+
 .story {
-  margin-block-start: var(--space);
   display: grid;
   gap: var(--space-sm);
   align-items: center;
@@ -1218,65 +1347,34 @@ body.nav-open .site-nav ul {
    ============================================================ */
 @media (min-width: 48rem) {
   /* Hero becomes a full-bleed floral background with overlaid text. */
-  .home-hero {
-    background: var(--hero-green) url("/images/home/hero-floral-web.webp") center / cover no-repeat;
+  .home-page::before {
+    background-image: url("/images/home/hero-cosmos-web.webp");
   }
 
   .home-hero__text {
-    background: none;
     aspect-ratio: auto;
-    padding-block: var(--space);
+    padding-block: var(--space-sm) var(--space);
   }
 
   /* Over the floral, the intro copy sits in a pure-white card
      (cream doesn't pop enough against the busy background here). */
-  .home-hero__blurb {
-    background: #fff;
-    padding: 1.25em 1.4em;
-  }
 
   .home-hero__media {
     display: none;
   }
 
-  .showcase {
+  .fineart {
     grid-template-columns: 1fr 1fr;
   }
 
-  .panel__inner {
-    padding: clamp(2rem, 4vw, 4.5rem);
-    /* Label spans the top; image sits right, spanning the copy rows;
-       heading/text and button stack down the left. */
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-sm) var(--gutter);
-    align-items: start;
-  }
-
-  .panel .eyebrow {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .panel__media {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-    align-self: center;
-    justify-self: center;
-  }
-
-  .panel__body {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .panel .btn {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: start;
+  /* Text lines up with the page margin on very wide screens. */
+  .fineart__body {
+    padding-inline-start: max(var(--gutter), (100vw - 90rem) / 2);
   }
 
   .project-grid {
-    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm) var(--gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .story {
@@ -3284,4 +3382,102 @@ body.nav-open .site-nav ul {
     --per-view: 4;
     --gap: clamp(1rem, 2vw, 2rem);
   }
+}
+
+/* ---------- Fine Art ---------- */
+.fine-art {
+  padding-block-end: 0;
+}
+
+.art-intro,
+.art-section__head p {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.art-intro {
+  margin-block-start: var(--space-sm);
+}
+
+.art-fpo {
+  padding: 0 0.5em;
+  margin-inline-end: 0.35em;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.art-section {
+  padding-block: var(--space);
+}
+
+.art-section--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.art-section__head {
+  display: grid;
+  gap: var(--text-gap);
+  margin-block-end: var(--space-sm);
+}
+
+/* Artwork is never cropped: on wide screens each piece grows by its own
+   proportions, so a row lines up at one height. */
+.art-row {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.art-row + .art-row {
+  margin-block-start: var(--space-sm);
+}
+
+.art-row--four,
+.art-row--six {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+
+.art {
+  margin: 0;
+  min-width: 0;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.art figcaption {
+  margin-block-start: 0.6em;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.art figcaption span {
+  display: block;
+  opacity: 0.75;
+}
+
+.art-contact {
+  display: grid;
+  justify-items: start;
+  gap: var(--text-gap);
+  padding-block: var(--space);
+}
+
+@media (min-width: 48rem) {
+  .art-row {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .art {
+    flex: var(--ar) 1 0;
+  }
+}
+
+.fine-art h2.display-sm {
+  font-size: clamp(1.75rem, 4vw, 3.25rem); /* stays below the page title */
 }
