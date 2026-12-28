@@ -133,19 +133,33 @@
       <div class="wrap">
         <h2 class="kicker" id="s4">04 | Typography</h2>
         <p class="display type-word">Everyday</p>
-        <img class="type-wordmark" src="/images/typography-carmiclay-sand.png" width="3172" height="441"
-             alt="Carmiclay set in the hand-drawn concentric display letterforms">
+        <div class="type-mark">
+          <img class="type-wordmark" src="/images/typography-carmiclay-sand.png" width="3172" height="441"
+               alt="Carmiclay set in the hand-drawn concentric display letterforms">
+          <img class="doodle doodle-type-vase" src="/images/typography-vase-icon.png" alt="" width="301" height="809">
+        </div>
         <div class="type-callout">
           <p class="hand">join the clay club!</p>
+          <div class="wedge">
+            <div class="note">
+              <h3>Introducing Wedge</h3>
+              <p class="prose">A typeface I drew for Carmen, built from block letters in the first round of logo sketches. All caps, with the accents she needs for German.</p>
+            </div>
+            <p class="wedge-glyphs" aria-label="The Wedge alphabet, numerals and accents">ABCDEFGHI<wbr>JKLMNOPQR<wbr>STUVWXYZ&amp;<wbr>&Auml;&Ouml;&Uuml;&Agrave;&Eacute;&Egrave;!?<wbr>0123456789</p>
+            <label class="wedge-try">
+              <span>Type something</span>
+              <input type="text" value="Everyday clay" maxlength="28" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
           <div class="spec-card">
             <h3>Font pairing</h3>
+            <p class="prose"><strong>Wedge</strong> for headlines.</p>
             <p class="prose"><strong>DM Sans</strong> for utility.</p>
             <p class="prose"><strong>Fierce Femme</strong> for personality.</p>
             <p class="prose"><strong>Hand drawn font</strong> for intimacy.</p>
           </div>
         </div>
       </div>
-      <img class="doodle doodle-type-vase" src="/images/typography-vase-icon.png" alt="" width="301" height="809">
     </section>
 
     <!-- 05 Pattern -->
@@ -161,16 +175,13 @@
     <section class="case-section applications" aria-labelledby="s6">
       <div class="wrap">
         <h2 class="kicker" id="s6">06 | Applications</h2>
-        <div class="app-grid">
+        <div class="app-layout sen-slider">
+        <div class="app-grid" tabindex="0" role="group" aria-label="Print collateral images">
           <div class="app-col">
             <img src="/images/applications-business-card.png" width="1345" height="1294"
                  alt="Carmiclay business cards: sand front with the red logo, paper back with contact details and clay tool illustrations">
             <img class="app-small" src="/images/applications-small-striped-postcard.png" width="348" height="434"
                  alt="Small striped postcard with the Carmiclay logo on a red clay blob">
-            <div class="note">
-              <h3>Print collateral</h3>
-              <p class="prose">We designed a series of print items including business cards, a series of postcards, and signage for her new brick and mortar in Switzerland, The Clayground.</p>
-            </div>
           </div>
           <div class="app-col">
             <img src="/images/applications-postcard-front.png" width="931" height="1280"
@@ -185,13 +196,69 @@
                  alt="Postcard back with clay tool illustrations in brand colors">
           </div>
         </div>
+        <div class="sen-slider__controls app-controls">
+          <button class="sen-ads__arrow" type="button" data-step="-1" aria-label="Previous image">&larr;</button>
+          <button class="sen-ads__arrow" type="button" data-step="1" aria-label="Next image">&rarr;</button>
+        </div>
+        <div class="note">
+          <h3>Print collateral</h3>
+          <p class="prose">We designed a series of print items including business cards, postcards, and signage.</p>
+        </div>
+        </div>
       </div>
       <img class="doodle doodle-app-vase" src="/images/applications-vase-icon.png" alt="" width="468" height="706">
     </section>
 
-    <!-- 07 Process + collaboration -->
-    <section class="case-section wrap" aria-labelledby="s7">
-      <h2 class="kicker" id="s7">07 | Process + collaboration</h2>
+    <!-- 07 The Clayground -->
+    <section class="case-section clayground" aria-labelledby="s7">
+      <div class="wrap">
+        <h2 class="kicker" id="s7">07 | The Clayground</h2>
+        <div class="clayground-intro">
+          <img class="clayground-word" src="/images/carmiclay/clayground-stacked.webp" width="1604" height="850" loading="lazy" alt="">
+          <img class="clayground-logo" src="/images/carmiclay/clayground-logo.webp" width="862" height="900" loading="lazy" alt="The Clayground logo: the name set in Wedge around a hand-cut ring">
+          <div class="note">
+            <h3>A new studio, a new mark</h3>
+            <p class="prose">Carmen&rsquo;s storefront studio in Switzerland needed a name on the door. The simplest idea won: her own typeface, Wedge, thrown in a circle, stacked, or tucked under a burst with the main logo.</p>
+          </div>
+        </div>
+        <ul class="clayground-logos" role="list" aria-label="Clayground logo versions">
+          <li><img src="/images/carmiclay/logo-stacked.webp" width="1000" height="1000" loading="lazy" alt="The Clayground, stacked in red"></li>
+          <li><img src="/images/carmiclay/logo-ring.webp" width="1000" height="1000" loading="lazy" alt="The Clayground, knocked out of a black hand-cut ring"></li>
+          <li><img src="/images/carmiclay/logo-burst.webp" width="1000" height="1000" loading="lazy" alt="Carmiclay logo in a red burst above The Clayground"></li>
+          <li><img src="/images/carmiclay/logo-type-ring.webp" width="1000" height="1000" loading="lazy" alt="The Clayground, lettering alone in a circle"></li>
+        </ul>
+        <picture>
+          <source media="(min-width: 48rem)" srcset="/images/carmiclay/sandwich-board.webp" width="2000" height="1122">
+          <img class="clayground-board" src="/images/carmiclay/sandwich-board-narrow.webp" width="1100" height="1376" loading="lazy" alt="Mockup of the Carmiclay sandwich board on the grass beside a Swiss road, reading T&ouml;pferei &amp; Kurse">
+        </picture>
+        <div class="clayground-fliers">
+          <div class="note">
+            <h3>Fliers she can make herself</h3>
+            <p class="prose">Workshop flier templates, with backgrounds built for Canva. Carmen drops in the event details using her own brand fonts, Wedge included.</p>
+          </div>
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/images/carmiclay/fish-still.webp">
+            <img class="clayground-fish" src="/images/carmiclay/fish.webp" width="630" height="670" loading="lazy" alt="Animated patchwork fish flapping its fins">
+          </picture>
+        </div>
+        <div class="sen-slider sen-slider--grid sen-slider--fliers">
+          <ul class="sen-slider__track" role="list" tabindex="0" aria-label="Flier templates">
+            <li><img src="/images/carmiclay/flier-checker.webp" width="1020" height="1320" loading="lazy" alt="Checkerboard flier of colorful vases and clay tools on green and sand"></li>
+            <li><img src="/images/carmiclay/flier-sun.webp" width="1020" height="1320" loading="lazy" alt="Flier with a smiling sun over a green hill full of golden vessels"></li>
+            <li><img src="/images/carmiclay/flier-tools.webp" width="1020" height="1320" loading="lazy" alt="Flier with a large orange splat, clay tools, and the Carmiclay logo"></li>
+            <li><img src="/images/carmiclay/flier-fish.webp" width="1020" height="1320" loading="lazy" alt="Flier with an orange splat, a patchwork fish, and a blue mug"></li>
+          </ul>
+          <div class="sen-slider__controls">
+            <button class="sen-ads__arrow" type="button" data-step="-1" aria-label="Previous flier">&larr;</button>
+            <button class="sen-ads__arrow" type="button" data-step="1" aria-label="Next flier">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Process + collaboration -->
+    <section class="case-section wrap" aria-labelledby="s8">
+      <h2 class="kicker" id="s8">08 | Process + collaboration</h2>
       <div class="process-grid">
         <div class="process-col">
           <img class="process-cluster" src="/images/process-and-collaboration-first-icon-mockups.png" width="2205" height="1371"
@@ -215,7 +282,7 @@
       </div>
     </section>
 
-    <!-- Statement + 08 Colophon -->
+    <!-- Statement + 09 Colophon -->
     <section class="statement-colophon" aria-label="Closing statement and colophon">
       <div class="wrap statement">
         <h2 class="display-sm">This brand<br>was made<br>by <span class="hand">humans.</span></h2>
@@ -226,9 +293,9 @@
       </div>
     </section>
 
-    <!-- 08 Colophon -->
-    <section class="case-section colophon wrap" aria-labelledby="s8">
-      <h2 class="kicker" id="s8">08 | Colophon</h2>
+    <!-- 09 Colophon -->
+    <section class="case-section colophon wrap" aria-labelledby="s9">
+      <h2 class="kicker" id="s9">09 | Colophon</h2>
       <dl>
         <div>
           <dt>Client</dt>
@@ -240,7 +307,7 @@
         </div>
         <div>
           <dt>Scope</dt>
-          <dd>Full rebrand. Custom wordmark typeface, identity system, color, type, icons, pattern, signage, print (fliers, postcards, business cards), e&#8209;commerce site</dd>
+          <dd>Full rebrand. Custom wordmark, Wedge typeface, identity system, color, type, icons, pattern, The Clayground logo, signage, print (fliers, postcards, business cards), e&#8209;commerce site</dd>
         </div>
         <div>
           <dt>Brand &amp; design</dt>
@@ -252,7 +319,7 @@
         </div>
         <div>
           <dt>Year</dt>
-          <dd>2025</dd>
+          <dd>2025&ndash;2026</dd>
         </div>
       </dl>
     </section>
@@ -267,7 +334,7 @@
           <span class="next-card__label">Jem! Los Angeles &rarr;</span>
         </a>
         <a class="next-card next-card--filled" href="/client-work/senorita/">
-          <img src="/images/senorita/featured-barcart.webp" width="1062" height="1064" alt="Señorita — the 1777 agave spirit bottle and a cocktail styled on a bar cart">
+          <img src="/images/senorita/featured-senorita-pool.webp" width="862" height="864" loading="lazy" alt="">
           <span class="next-card__label">Se&ntilde;orita &rarr;</span>
         </a>
         <a class="next-card next-card--filled" href="/client-work/incredibles/">
@@ -286,6 +353,31 @@
       const open = document.body.classList.toggle("nav-open");
       navToggle.setAttribute("aria-expanded", open);
       navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+
+    // Type tester: keep only characters Wedge has, so nothing falls back to another font
+    const tester = document.querySelector(".wedge-try input");
+    tester.addEventListener("input", (e) => {
+      if (e.isComposing) return;
+      const ok = tester.value.replace(/[^a-z0-9\u00e4\u00f6\u00fc\u00e0\u00e9\u00e8\u00df !?&.,:;'"\u2018\u2019\u201c\u201d\u00ab\u00bb\u20ac\u2013-]/gi, "");
+      if (ok !== tester.value) tester.value = ok;
+    });
+
+    // Image sliders: arrows move one image and wrap at the ends; swipe is native
+    document.querySelectorAll(".sen-slider").forEach((slider) => {
+      const track = slider.querySelector(".sen-slider__track, .app-grid");
+      const [a, b] = track.querySelectorAll("img");
+      slider.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const step = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+          const max = track.scrollWidth - track.clientWidth;
+          const dir = Number(btn.dataset.step);
+          let left = track.scrollLeft + dir * step;
+          if (dir > 0 && track.scrollLeft >= max - 2) left = 0;
+          if (dir < 0 && track.scrollLeft <= 2) left = max;
+          track.scrollTo({ left });
+        });
+      });
     });
   </script>
 

@@ -11,6 +11,13 @@
   font-display: swap;
 }
 
+/* Nicholas's own typeface for Carmiclay. Web copy maps lowercase to the caps. */
+@font-face {
+  font-family: "Wedge";
+  src: url("fonts/Wedge.woff2") format("woff2");
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Fierce Femme";
   src: url("fonts/FierceFemme.woff2") format("woff2");
@@ -41,6 +48,7 @@
   --font-title: "Now Playing JNL", "DM Sans", sans-serif;
   --font-serif: "Fraunces", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-wedge: "Wedge", "DM Sans", sans-serif;
   --font-hand: "Fierce Femme", "Caveat", cursive;
 
   /* ---- Type scale (fluid, from the spec: 21 / 22 / 18 / 19 / 300) ---- */
@@ -507,7 +515,7 @@ body.nav-open .site-nav ul {
 }
 
 .identity-badge {
-  width: clamp(3rem, 6vw, 6.5rem);
+  width: clamp(7rem, 16vw, 15rem);
 }
 
 /* 03 — color system
@@ -594,7 +602,7 @@ body.nav-open .site-nav ul {
 }
 
 .type-wordmark {
-  width: min(100%, 64rem);
+  width: min(86%, 64rem);
 }
 
 .type-callout {
@@ -623,10 +631,15 @@ body.nav-open .site-nav ul {
   display: block;
 }
 
+.type-mark {
+  position: relative;
+  width: 100%;
+}
+
 .doodle-type-vase {
-  right: 2%;
-  top: 10%;
-  width: clamp(2.5rem, 6vw, 6rem);
+  right: 0;
+  bottom: 0;
+  width: clamp(1.75rem, 5.5vw, 6rem);
 }
 
 /* 05 — pattern (full-bleed; crops in from the sides on small screens) */
@@ -723,7 +736,7 @@ body.nav-open .site-nav ul {
 
 .statement h2 .hand {
   font-size: 0.85em;
-  color: var(--orange);
+  color: var(--red);
 }
 
 .statement .sign-off {
@@ -3026,5 +3039,219 @@ body.nav-open .site-nav ul {
   .sen-slider--flavors {
     --per-view: 2;
     --gap: inherit;
+  }
+}
+
+/* Carmiclay — Wedge specimen */
+.wedge {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.wedge .note {
+  max-width: 38rem;
+}
+
+.wedge-glyphs {
+  font-family: var(--font-wedge);
+  font-size: clamp(2.25rem, 11.5vw, 6.5rem);
+  line-height: 1.12;
+}
+
+.wedge-try {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wedge-try span {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.wedge-try input {
+  width: 100%;
+  min-width: 0;
+  padding-block: 0.25em;
+  border: 0;
+  border-block-end: 3px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--sand);
+  font-family: var(--font-wedge);
+  font-size: clamp(1.6rem, 6.5vw, 3.75rem);
+  text-transform: uppercase;
+}
+
+/* Carmiclay — applications: slider on phones, pinned-up scatter on web */
+.app-layout .note {
+  margin-block-start: var(--space-sm);
+}
+
+@media (max-width: 63.99rem) {
+  .doodle-app-vase {
+    left: auto;
+    right: var(--gutter); /* clear of the section label */
+  }
+
+  .app-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .app-grid::-webkit-scrollbar { display: none; }
+
+  .app-col { display: contents; }
+
+  .app-col img,
+  .app-col .app-small {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    scroll-snap-align: start;
+  }
+}
+
+/* Carmiclay — The Clayground. The green is the fish animation's own ground. */
+.clayground {
+  overflow: clip; /* the turning logo's corners would widen the page */
+  background: #065432;
+  color: var(--paper);
+  padding-block: var(--space-sm) var(--space);
+}
+
+.clayground .kicker {
+  color: var(--sand);
+}
+
+.clayground-intro {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.clayground-word {
+  width: min(100%, 48rem);
+}
+
+.clayground-logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-block-start: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+/* Checkerboard, like the flier: 2 x 2 on phones, one row on web */
+.clayground-logos li {
+  background: var(--paper);
+}
+
+.clayground-logos li:nth-child(2),
+.clayground-logos li:nth-child(3) {
+  background: var(--sand);
+}
+
+.clayground-logos img {
+  width: 100%;
+}
+
+.clayground-logo {
+  width: min(70%, 24rem);
+  justify-self: center;
+}
+
+.clayground .note {
+  max-width: 38rem;
+}
+
+.clayground-board {
+  width: 100%;
+  margin-block-start: var(--space-sm);
+}
+
+.clayground-fliers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(6rem, 24vw, 17rem);
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block: var(--space-sm);
+}
+
+.clayground-fish {
+  width: 100%;
+}
+
+/* A slow turn, like a wheel */
+@media (prefers-reduced-motion: no-preference) {
+  .clayground-logo {
+    animation: wheel 40s linear infinite;
+  }
+
+  @keyframes wheel {
+    to { rotate: 1turn; }
+  }
+}
+
+@media (min-width: 64rem) {
+  .type-callout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .type-callout .hand {
+    grid-column: 1 / -1;
+  }
+
+  .app-controls {
+    display: none;
+  }
+
+  .app-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-sm);
+  }
+
+  .app-grid {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .app-layout .note {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+
+  .clayground-intro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .clayground-logo {
+    grid-area: 1 / 2 / 3;
+    width: clamp(18rem, 28vw, 26rem);
+  }
+
+  .clayground-logos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .clayground-logos li:nth-child(3) {
+    background: var(--paper);
+  }
+
+  .clayground-logos li:nth-child(4) {
+    background: var(--sand);
+  }
+
+  .sen-slider--fliers {
+    --per-view: 4;
+    --gap: clamp(1rem, 2vw, 2rem);
   }
 }
