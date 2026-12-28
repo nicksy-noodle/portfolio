@@ -498,20 +498,16 @@ body.nav-open .site-nav ul {
   justify-self: center;
 }
 
-.identity-side .note {
-  grid-column: 1 / -1;
-}
-
-.doodle-wedge {
-  top: -55%;
-  right: 6%;
-  width: clamp(4rem, 10vw, 10rem);
-}
-
 .identity-word-row {
   margin-block-start: var(--space-sm);
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: var(--space-sm);
+}
+
+.identity-wedge {
+  width: clamp(5rem, 11vw, 10rem);
 }
 
 .identity-badge {
@@ -594,22 +590,47 @@ body.nav-open .site-nav ul {
 }
 
 .type-section .kicker {
-  color: var(--sand);
+  color: var(--paper);
 }
 
 .type-word {
   color: var(--paper);
 }
 
+.type-lockup {
+  font-size: var(--text-display);
+}
+
+/* Set to the inked width of EVERYDAY, in ems, so the two stay flush at any size */
 .type-wordmark {
-  width: min(86%, 64rem);
+  width: 4.71em;
+  max-width: none;
+  margin-inline-start: 0.04em;
+  margin-block-start: 0.2em;
 }
 
 .type-callout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-sm);
-  justify-items: start;
+  align-items: center;
   width: 100%;
+}
+
+.type-callout .spec-card {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  max-width: none;
+}
+
+@media (min-width: 48rem) {
+  .type-callout {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 28rem);
+  }
+
+  .type-callout .spec-card {
+    grid-column: auto;
+  }
 }
 
 .type-callout .hand {
@@ -631,19 +652,28 @@ body.nav-open .site-nav ul {
   display: block;
 }
 
-.type-mark {
-  position: relative;
-  width: 100%;
-}
-
-.doodle-type-vase {
-  right: 0;
-  bottom: 0;
-  width: clamp(1.75rem, 5.5vw, 6rem);
+.type-vase {
+  width: clamp(2.5rem, 7vw, 6.5rem);
 }
 
 /* 05 — pattern (full-bleed; crops in from the sides on small screens) */
+.pattern-section {
+  position: relative;
+}
+
+/* Section label as a clay-red pill that settles into the pattern */
+.kicker--pill {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--gutter);
+  padding: 0.6em 1.2em;
+  border-radius: 100vmax;
+  background: var(--red);
+  color: var(--paper);
+}
+
 .pattern-band {
+  display: block;
   width: 100%;
   object-fit: cover;
   aspect-ratio: 4 / 3;
@@ -675,9 +705,13 @@ body.nav-open .site-nav ul {
   width: min(55%, 14rem);
 }
 
+.applications .section-note {
+  padding-inline-end: clamp(3.5rem, 10vw, 10rem); /* room for the candlestick */
+}
+
 .doodle-app-vase {
-  top: -3%;
-  left: 34%;
+  top: var(--space-sm);
+  right: var(--gutter);
   width: clamp(3rem, 9vw, 9rem);
 }
 
@@ -701,19 +735,6 @@ body.nav-open .site-nav ul {
 
 .process-col img {
   width: 100%;
-}
-
-.collab-note {
-  margin-block-start: var(--space-sm);
-}
-
-.collab-cols {
-  display: grid;
-  gap: var(--space-sm);
-}
-
-.collab-cols p {
-  line-height: 1.15;
 }
 
 /* Statement + colophon (one full-bleed sand field) */
@@ -920,10 +941,6 @@ body.nav-open .site-nav ul {
     justify-self: start;
   }
 
-  .identity-side .note {
-    grid-column: auto;
-  }
-
   .identity-word-row {
     margin-block-start: var(--space);
   }
@@ -963,14 +980,11 @@ body.nav-open .site-nav ul {
 
   .process-col {
     gap: var(--space-sm);
+    align-content: space-around;
   }
 
   .process-cluster {
     margin-block-end: 0;
-  }
-
-  .collab-cols {
-    grid-template-columns: 1fr 1fr;
   }
 
   .next-row {
@@ -3043,19 +3057,56 @@ body.nav-open .site-nav ul {
 }
 
 /* Carmiclay — Wedge specimen */
+/* Every section blurb sits directly under its section header */
+.section-note {
+  max-width: 44rem;
+  margin-block: 0 var(--space-sm);
+}
+
 .wedge {
   display: grid;
   gap: var(--space-sm);
   width: 100%;
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--red);
 }
 
-.wedge .note {
-  max-width: 38rem;
+.wedge-intro {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: space-between;
+  container-type: inline-size;
+}
+
+.wedge-intro .prose {
+  color: var(--ink);
+}
+
+/* Both words run the full column: sizes are 100 / the word's width in ems */
+.wedge-title {
+  color: var(--ink);
+  letter-spacing: 0;
+  font-family: var(--font-wedge);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.wedge-title span {
+  display: block;
+  font-size: 14.6cqi;
+}
+
+.wedge-title span + span {
+  font-size: 27.6cqi;
 }
 
 .wedge-glyphs {
+  letter-spacing: 0;
   font-family: var(--font-wedge);
-  font-size: clamp(2.25rem, 11.5vw, 6.5rem);
+  font-size: clamp(1.9rem, 10vw, 5rem);
   line-height: 1.12;
 }
 
@@ -3079,23 +3130,14 @@ body.nav-open .site-nav ul {
   border-block-end: 3px solid currentColor;
   border-radius: 0;
   background: none;
-  color: var(--sand);
+  color: var(--green);
   font-family: var(--font-wedge);
   font-size: clamp(1.6rem, 6.5vw, 3.75rem);
   text-transform: uppercase;
 }
 
 /* Carmiclay — applications: slider on phones, pinned-up scatter on web */
-.app-layout .note {
-  margin-block-start: var(--space-sm);
-}
-
 @media (max-width: 63.99rem) {
-  .doodle-app-vase {
-    left: auto;
-    right: var(--gutter); /* clear of the section label */
-  }
-
   .app-grid {
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
@@ -3167,7 +3209,7 @@ body.nav-open .site-nav ul {
   justify-self: center;
 }
 
-.clayground .note {
+.clayground-fliers .note {
   max-width: 38rem;
 }
 
@@ -3200,32 +3242,20 @@ body.nav-open .site-nav ul {
 }
 
 @media (min-width: 64rem) {
-  .type-callout {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+  .wedge {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .type-callout .hand {
+  .wedge-glyphs {
+    font-size: min(6.1vw, 6rem);
+  }
+
+  .wedge-try {
     grid-column: 1 / -1;
   }
 
   .app-controls {
     display: none;
-  }
-
-  .app-layout {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: var(--space-sm);
-  }
-
-  .app-grid {
-    grid-area: 1 / 1 / 2 / -1;
-  }
-
-  .app-layout .note {
-    grid-area: 1 / 1;
-    align-self: end;
   }
 
   .clayground-intro {
@@ -3234,7 +3264,7 @@ body.nav-open .site-nav ul {
   }
 
   .clayground-logo {
-    grid-area: 1 / 2 / 3;
+    grid-area: 1 / 2;
     width: clamp(18rem, 28vw, 26rem);
   }
 
