@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work With Me | Nicholas Naughton</title>
+  <meta name="description" content="Hire Nicholas Naughton or The Good Job Studios for brand identity, packaging, websites, and monthly creative.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,100..1000&family=Fraunces:opsz,wght@9..144,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="/">Nicholas Naughton</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="/client-work/">Client Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work-with-me/" aria-current="page">Work With Me</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wwm" id="main">
+
+    <!-- Intro -->
+    <section class="wwm-band" aria-labelledby="wwm-title">
+      <div class="wrap wwm-stack">
+        <h1 class="about-intro__title" id="wwm-title">Work with me</h1>
+        <div class="wwm-copy">
+          <p>I take on a small number of brands at a time, mostly food, beverage, wellness, and retail. Some need a brand built from scratch. Most have a good product and need steady creative to keep up with it.</p>
+          <p>You can hire me on my own, or hire The Good Job Studios, which is me and my wife, Jemma Swatek. I handle design, packaging, print, email, and ads. Jemma leads creative direction and websites.</p>
+        </div>
+        <a class="btn" href="https://www.jemmaclareswatek.com/pages/work-with-me" target="_blank" rel="noopener noreferrer">Schedule a call</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="wwm-band wwm-band--blue" aria-labelledby="wwm-services">
+      <div class="wrap wwm-stack">
+        <h2 class="wwm-title" id="wwm-services">What we do</h2>
+        <div class="wwm-cards">
+          <article class="wwm-card">
+            <h3>Monthly creative</h3>
+            <p class="wwm-price">From $3,500 a month</p>
+            <p>Email design, paid social, product imagery, and whatever else comes up. We agree on a set amount of work each month, so you know what you&rsquo;re getting and what it costs.</p>
+          </article>
+          <article class="wwm-card">
+            <h3>Brand and packaging</h3>
+            <p class="wwm-price">Priced by project</p>
+            <p>Logo, color, type, packaging, and guidelines your printer and your team can use. I&rsquo;ve spent years on the production side, so the files are ready to print.</p>
+          </article>
+          <article class="wwm-card">
+            <h3>Website</h3>
+            <p class="wwm-price">Priced by project</p>
+            <p>Design and build for a small shop or brand site, with Jemma leading.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="wwm-band" aria-labelledby="wwm-how">
+      <div class="wrap wwm-stack">
+        <h2 class="wwm-title" id="wwm-how">How it works</h2>
+        <ol class="wwm-steps" role="list">
+          <li>We talk for 30 minutes about what you need.</li>
+          <li>I send a short proposal with scope, price, and dates.</li>
+          <li>We start with one project or one month.</li>
+          <li>If it&rsquo;s working, we keep going month to month.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="wwm-questions wrap" aria-labelledby="wwm-questions">
+      <hr class="about-rule">
+      <div class="wwm-stack">
+        <h2 class="wwm-title" id="wwm-questions">A few things people ask</h2>
+        <div class="wwm-qa">
+          <div>
+            <h3>Who does the work?</h3>
+            <p>We do. You talk to the people making it.</p>
+          </div>
+          <div>
+            <h3>Can we start small?</h3>
+            <p>Yes. One project is a good way to find out if we fit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="wwm-band wwm-band--ochre" aria-labelledby="wwm-talk">
+      <div class="wrap wwm-stack">
+        <h2 class="wwm-title" id="wwm-talk">Let&rsquo;s talk</h2>
+        <p class="wwm-copy">Tell me what you&rsquo;re working on and what you need help with.</p>
+        <a class="btn" href="https://www.jemmaclareswatek.com/pages/work-with-me" target="_blank" rel="noopener noreferrer">Schedule a call</a>
+        <a class="wwm-note" href="/contact/">Or send me a note</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    navToggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("nav-open");
+      navToggle.setAttribute("aria-expanded", open);
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+
+  <footer class="site-footer" id="contact">
+    <p class="footer-word" aria-hidden="true">Naughton</p>
+    <div class="footer-meta wrap">
+      <p>&copy; 2026</p>
+      <a href="https://www.instagram.com/nicholasnaughton" rel="me">Instagram</a>
+    </div>
+  </footer>
+</body>
+</html>
