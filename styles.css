@@ -1477,6 +1477,7 @@ body.nav-open .site-nav ul {
   line-height: 0.95;
   letter-spacing: var(--track-display);
   text-transform: uppercase;
+  text-wrap: balance;
   max-width: 16em;
 }
 
@@ -1555,13 +1556,14 @@ body.nav-open .site-nav ul {
 
   .about-copy {
     grid-template-columns: 1fr 1fr;
-    gap: var(--space);
+    gap: var(--space-sm);
   }
 }
 
 @media (min-width: 64rem) {
   .about-body {
-    grid-template-columns: 2fr 1.3fr;
+    grid-template-columns: 2.6fr 1fr;
+    column-gap: var(--space-sm);
     align-items: start;
   }
 }
@@ -2460,6 +2462,21 @@ body.nav-open .site-nav ul {
 
 /* CTA */
 .pd-cta-copy { max-width: 40em; line-height: 1.45; margin-block: var(--space-sm) var(--space-sm); }
+
+.pd-other { padding-block: var(--space); background: var(--paper); }
+.pd-other__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block-end: var(--space-sm);
+}
+@media (max-width: 47.99rem) {
+  /* The logos already say the names; labels stay for screen readers */
+  .pd-other .next-card__label { inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 48rem) {
+  .pd-other__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* ---- Production Design — wider screens ---- */
 @media (min-width: 37.5rem) {
