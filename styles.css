@@ -5010,3 +5010,37 @@ body.nav-open .site-nav a { display: flex; align-items: center; min-height: 3rem
 @media (min-width: 48rem) {
   .em-credits dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space); }
 }
+
+/* Branding + Illustration portfolio */
+.br-intro { background: #ffc9b5; }
+.br-intro .pf-intro__role { color: #7d1a12; }
+.br img { display: block; width: 100%; height: auto; }
+.br figure { margin: 0; }
+.br figcaption { margin-block-start: 0.6rem; font-size: var(--text-small); line-height: 1.35; }
+.br figcaption a, .br-name a { color: inherit; text-underline-offset: 0.2em; }
+.br-lead { max-width: 36em; margin-block-end: var(--space-sm); line-height: 1.5; }
+
+.br-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.br-logo { display: grid; place-items: center; aspect-ratio: 1; padding: 12%; }
+.br-logo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.br-logo--full { padding: 0; }
+
+.br-steps { display: grid; gap: var(--space-sm) clamp(0.75rem, 2vw, 1.5rem); }
+.br-steps + .br-steps { margin-block-start: var(--space); }
+.br-name { grid-column: 1 / -1; margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 900; line-height: 1.1; }
+.br-steps img, .br-grid img { aspect-ratio: 1; object-fit: cover; }
+.br .br-on img { padding: 10%; background: var(--on); object-fit: contain; }
+
+.br-wedge { margin: 0; font-family: var(--font-wedge); font-size: clamp(2.2rem, 13vw, 9rem); line-height: 1.05; letter-spacing: 0; }
+.br-more { margin-block: var(--space-sm) 0; }
+
+.br-pattern { padding-block-end: 0; }
+.br-patterns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.br-patterns img { aspect-ratio: 1; object-fit: cover; }
+
+.br-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) clamp(0.75rem, 2vw, 1.5rem); }
+
+@media (min-width: 48rem) {
+  .br-logos, .br-patterns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .br-steps, .br-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
