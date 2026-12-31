@@ -143,6 +143,12 @@
       navToggle.setAttribute("aria-expanded", open);
       navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+
+    // Phones have no hover, so a project's name is underlined as it passes mid-screen
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle("is-seen", e.isIntersecting);
+    }, { rootMargin: "-35% 0px -35% 0px" });
+    document.querySelectorAll(".project__name:has(a)").forEach((n) => seen.observe(n));
   </script>
 
   <footer class="site-footer" id="contact">

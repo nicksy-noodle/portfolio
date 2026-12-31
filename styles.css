@@ -1301,6 +1301,7 @@ body.nav-open .site-nav ul {
 }
 
 .project__thumb {
+  width: 100%; /* Safari otherwise adds the bottom margin to the square's width */
   margin-block-end: 0.75rem;
   display: block;
   aspect-ratio: 1 / 1;
@@ -4315,23 +4316,20 @@ body.nav-open .site-nav ul {
   text-align: center;
 }
 
-.ms-flowers span {
-  display: block;
+.ms-defs { position: absolute; width: 0; height: 0; }
+
+.ms-flowers svg {
   width: min(100%, 13rem);
-  aspect-ratio: 543 / 497;
   margin: 0 auto 0.75rem;
-  padding: 2px; /* the rust flower behind shows as an outline */
-  background: url("/images/marmalade/flower.svg") center / contain no-repeat;
+  overflow: visible;
+  fill: var(--c);
+  stroke: #953720;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
 }
 
-.ms-flowers span::before {
-  content: "";
-  display: block;
-  height: 100%;
-  background: var(--c);
-  -webkit-mask: url("/images/marmalade/flower.svg") center / contain no-repeat;
-  mask: url("/images/marmalade/flower.svg") center / contain no-repeat;
-}
+.ms-flowers use { vector-effect: non-scaling-stroke; }
+#ms-flower { vector-effect: non-scaling-stroke; }
 
 .ms-type {
   display: grid;
@@ -4416,7 +4414,7 @@ body.nav-open .site-nav ul {
 
 .wwm-band { padding-block: var(--space); }
 .wwm-band--blue { background: var(--focus-blue); }
-.wwm-band--ochre { background: var(--ochre); }
+.wwm-band--pink { background: var(--pink); } /* the footer below is ochre */
 
 .wwm-stack {
   display: grid;
@@ -4556,23 +4554,76 @@ body.nav-open .site-nav ul {
 
 .em-band .prose a { color: inherit; white-space: nowrap; }
 
-/* Anatomy. Phones: the email is sliced, with each note under its slice. */
-.em-map__email { display: none; }
+/* Anatomy. Phones: the whole email, with numbers that open their notes. */
+.em-hint { margin-block-end: var(--space-sm); font-weight: 700; line-height: 1.45; }
 
-.em-notes { list-style: none; margin: 0; padding: 0; }
-
-.em-notes {
-  display: grid;
-  gap: var(--space-sm);
-  max-width: 26rem;
+.em-map__email {
+  position: relative;
+  width: min(100% - 2rem, 26rem); /* room for the numbers to hang off both edges */
   margin-inline: auto;
 }
 
-.em-notes li { position: relative; }
+.em-map__email img { display: block; width: 100%; height: auto; outline: 1.5px solid #1e0e16; }
 
-.em-slice {
-  background: url("/images/email/senorita-12-large.webp") 0 0 / 100% auto no-repeat;
-  margin-block-end: 0.9rem;
+.em-tap {
+  position: absolute;
+  top: var(--at);
+  left: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem; /* 44px to tap, around a smaller circle */
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.em-tap:nth-of-type(even) { left: 100%; }
+
+.em-notes { list-style: none; margin: 0; padding: 0; }
+
+.em-map .em-notes,
+.em-map .em-dot { display: none; }
+
+.em-pop {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  width: auto;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 1.1rem 3.5rem 1.25rem 1.1rem;
+  border: 1.5px solid #1e0e16;
+  background: #fff;
+  color: #1e0e16;
+  box-shadow: 0 0.6rem 1.6rem rgb(30 14 22 / 0.3);
+}
+
+.em-pop::backdrop { background: none; }
+.em-pop p { margin: 0.6rem 0 0; line-height: 1.45; }
+
+.em-pop h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.em-pop__close {
+  position: absolute;
+  inset: 0.25rem 0.25rem auto auto;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .em-notes h3 {
@@ -4585,6 +4636,8 @@ body.nav-open .site-nav ul {
 }
 
 .em-notes b,
+.em-tap b,
+.em-pop b,
 .em-dot {
   display: grid;
   place-items: center;
@@ -4599,20 +4652,27 @@ body.nav-open .site-nav ul {
 
 .em-notes p { margin-block-start: 0.45rem; line-height: 1.45; }
 
-.em-fold,
-.em-fold-m {
+.em-fold {
+  position: absolute;
+  top: 38%;
+  inset-inline: -1rem;
+  border-block-start: 3px dashed;
   color: #d3322c;
-  font-weight: 700;
-  font-size: var(--text-small);
   letter-spacing: var(--track-label);
   text-transform: uppercase;
 }
 
-.em-fold-m {
-  display: block;
-  margin-block-start: var(--space-sm);
-  padding-block-start: 0.4rem;
-  border-block-start: 3px dashed;
+/* A small tag on the line, clear of the email's own words */
+.em-fold b {
+  position: absolute;
+  left: 50%;
+  translate: -50% calc(-50% - 1.5px);
+  padding: 0.3em 0.7em;
+  background: #d3322c;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .em-foldnote {
@@ -4630,16 +4690,14 @@ body.nav-open .site-nav ul {
     margin-inline: auto;
   }
 
-  .em-map__email {
-    display: block;
-    position: relative;
-    width: 38%;
-    margin-inline: auto;
-  }
+  .em-hint,
+  .em-tap { display: none; }
 
-  .em-map__email img { display: block; width: 100%; height: auto; box-shadow: 0 1rem 3rem rgb(30 14 22 / 0.2); }
+  .em-map__email { width: 38%; }
+  .em-map__email img { box-shadow: 0 1rem 3rem rgb(30 14 22 / 0.2); }
 
-  .em-dot {
+  .em-map .em-dot {
+    display: grid;
     position: absolute;
     top: var(--at);
     left: 0;
@@ -4648,16 +4706,10 @@ body.nav-open .site-nav ul {
 
   .em-dot:nth-of-type(even) { left: 100%; }
 
-  .em-fold {
-    position: absolute;
-    top: 38%;
-    right: -3%;
-    width: 150%;
-    padding-block-start: 0.4rem;
-    border-block-start: 3px dashed;
-  }
+  .em-fold { inset-inline: auto -3%; width: 150%; padding-block-start: 0.4rem; font-size: var(--text-small); }
+  .em-fold b { position: static; padding: 0; background: none; color: inherit; font-size: inherit; }
 
-  .em-notes { display: block; max-width: none; }
+  .em-map .em-notes { display: block; }
 
   .em-notes li {
     position: absolute;
@@ -4671,9 +4723,7 @@ body.nav-open .site-nav ul {
   .em-notes li:nth-child(even) { left: auto; right: 0; text-align: left; }
   .em-notes li:nth-child(odd) h3 { justify-content: flex-end; }
   .em-notes h3 { min-height: 1.9rem; }
-  .em-notes b,
-  .em-slice,
-  .em-fold-m { display: none; }
+  .em-notes b { display: none; }
 }
 
 /* Intro */
@@ -4688,6 +4738,16 @@ body.nav-open .site-nav ul {
 .mb-flow li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .em .section-note .prose { text-wrap: balance; }
 .mb-flow-group + .mb-flow-group { margin-block-start: var(--space); }
+/* Phones: a zigzag between the flows */
+@media (max-width: 47.99rem) {
+  .mb-flow-group + .mb-flow-group::before {
+    content: "";
+    display: block;
+    height: 1rem;
+    margin-block-end: var(--space);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16'%3E%3Cpath d='M-14 2 0 14 14 2 28 14 42 2' fill='none' stroke='%2300594a' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 1.75rem 100% round no-repeat;
+  }
+}
 .mb-flow-title { margin: 0; font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 1000; line-height: 1.02; letter-spacing: -0.02em; color: #00594a; }
 .mb-flow-title span { display: block; margin-block-end: 0.35em; font-size: var(--text-small); line-height: 1.2; letter-spacing: 0; color: #1e0e16; }
 .mb-flow-intro { max-width: 38rem; margin: 0.75rem 0 var(--space-sm); line-height: 1.5; }
@@ -4714,9 +4774,23 @@ body.nav-open .site-nav ul {
   line-height: 1.35;
 }
 .mb-card__head b { display: block; }
+/* These brands' emails start on white, so a line marks where the email begins */
+.mb-card:is([data-brand="maui"], [data-brand="jem"], [data-brand="stars"]) .mb-card__head { border-block-end: 1.5px solid #1e0e16; }
 .mb-card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 8; object-fit: cover; object-position: top; }
 
-.mb-inbox { --bg: #afd4dc; --fg: #1e0e16; transition: background-color 0.3s; }
+.mb-inbox { --bg: #afd4dc; --fg: #1e0e16; position: relative; isolation: isolate; transition: background-color 0.3s; }
+
+/* Señorita's own fade, color into cream. A layer, so it can ease in and out */
+.mb-inbox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#f8b04f, var(--paper) 88%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.mb-inbox[data-show="senorita"]::before { opacity: 1; }
 .mb-inbox[data-show="senorita"] { --bg: #ffc877; }
 .mb-inbox[data-show="incredibles"] { --bg: #b9ecd9; }
 .mb-inbox[data-show="jem"] { --bg: #f9b8cf; }
@@ -4795,7 +4869,7 @@ body.nav-open .site-nav ul {
 
 @media (prefers-reduced-motion: reduce) {
   .em-strip__track { animation: none; }
-  .mb-card, .mb-inbox { transition: none; }
+  .mb-card, .mb-inbox, .mb-inbox::before { transition: none; }
 }
 
 /* ============================================================
@@ -4860,12 +4934,19 @@ dl dd { line-height: 1.45; }
 .home-page .featured .eyebrow { margin-block-end: 1.25rem; }
 
 /* The whole tile is one link, named by the project */
-.home-page .project { position: relative; }
-.home-page .project__name a { color: inherit; text-decoration: none; }
-.home-page .project__name a::after { content: ""; position: absolute; inset: 0; }
-.home-page .project__name a:focus-visible { outline: 0; }
-.home-page .project__name a:focus-visible::after { outline: 3px solid var(--sun); outline-offset: 6px; }
-.home-page .project:hover .project__name a { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+.project { position: relative; }
+.project__name a {
+  color: inherit;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.3s;
+}
+.project__name a::after { content: ""; position: absolute; inset: 0; }
+.project__name a:focus-visible { outline: 0; }
+.project__name a:focus-visible::after { outline: 3px solid var(--sun); outline-offset: 6px; }
+.project:hover .project__name a,
+.project__name.is-seen a { text-decoration-color: currentcolor; }
 
 /* Portrait and dog */
 .home-page .story__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-start: 0.5rem; }

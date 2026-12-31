@@ -56,60 +56,60 @@
         <div class="cw-grid cw-grid--three">
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/carmiclay/">
+          <div class="project__thumb">
             <img src="/images/home/featured-carmiclay.webp" width="1600" height="1600"
                  alt="Carmiclay — hand-drawn logotype for a ceramics studio">
-          </a>
-          <h3 class="project__name">Carmiclay</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/carmiclay/">Carmiclay</a></h3>
           <p class="project__tags">Brand Identity &bull; Print Design &bull; Web</p>
           <p class="project__desc">Full rebrand for a ceramics studio that started in Boston and now calls Switzerland home.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/senorita/">
+          <div class="project__thumb">
             <img src="/images/senorita/featured-senorita-pool.webp" width="862" height="864"
                  alt="Señorita — the logo over a poolside tray of cans, margaritas, and fresh limes">
-          </a>
-          <h3 class="project__name">Se&ntilde;orita</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/senorita/">Se&ntilde;orita</a></h3>
           <p class="project__tags">Art Direction &bull; Email &bull; Web &bull; Advertising</p>
           <p class="project__desc">Campaign system and email program for a beverage brand in a regulated category.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/jem/">
+          <div class="project__thumb">
             <img src="/images/home/featured-jem.webp" width="864" height="864"
                  alt="Jem! Los Angeles — blue logotype with a red heart">
-          </a>
-          <h3 class="project__name">Jem! Los Angeles</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/jem/">Jem! Los Angeles</a></h3>
           <p class="project__tags">Brand Design &bull; Email &bull; Print &bull; Klaviyo</p>
           <p class="project__desc">Complete branding, print, and email program for a DTC women&rsquo;s workwear brand.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/incredibles/">
+          <div class="project__thumb">
             <img src="/images/incredibles/featured-golfer.webp" width="1200" height="1200" alt="Incredibles: golfer in a rainbow cardigan asleep on the grass behind a Snoozzzeberry pouch, under the brand banner">
-          </a>
-          <h3 class="project__name">Incredibles</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/incredibles/">Incredibles</a></h3>
           <p class="project__tags">Art Direction &bull; Advertising &bull; Email &bull; Web</p>
           <p class="project__desc">Campaign imagery, paid social, and email for a gummy and chocolate brand in a regulated category.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/kaelyn-cobra/">
+          <div class="project__thumb">
             <img src="/images/client-work/kaelyn-cobra.webp" width="1200" height="1200" loading="lazy"
                  alt="Kaelyn Cobra &mdash; hand-drawn script logotype in red orange on yellow">
-          </a>
-          <h3 class="project__name">Kaelyn Cobra</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/kaelyn-cobra/">Kaelyn Cobra</a></h3>
           <p class="project__tags">Brand Identity &bull; Pattern &bull; Web</p>
           <p class="project__desc">Full rebrand and Shopify site for a womenswear brand on a Northern California ranch.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/client-work/marmalade/">
+          <div class="project__thumb">
             <img src="/images/client-work/marmalade.webp" width="1200" height="1200" loading="lazy"
                  alt="Marmalade Salon &mdash; round daisy badge over a retro flower pattern">
-          </a>
-          <h3 class="project__name">Marmalade Salon</h3>
+          </div>
+          <h3 class="project__name"><a href="/client-work/marmalade/">Marmalade Salon</a></h3>
           <p class="project__tags">Brand Identity &bull; Signage &bull; Print &bull; Web</p>
           <p class="project__desc">Full rebrand, custom type, and website for a low-tox hair salon in Oakland, CA.</p>
         </article>
@@ -126,15 +126,15 @@
         <div class="cw-grid cw-grid--three">
 
         <article class="project">
-          <a class="project__thumb" href="/production-design/" aria-label="Production Design portfolio"><img src="/images/client-work/production-design.webp" width="1200" height="1200" loading="lazy" alt=""></a>
-          <h3 class="project__name">Production Design</h3>
+          <div class="project__thumb"><img src="/images/client-work/production-design.webp" width="1200" height="1200" loading="lazy" alt=""></div>
+          <h3 class="project__name"><a href="/production-design/">Production Design</a></h3>
           <p class="project__tags">Dielines &bull; Packaging &bull; Print</p>
           <p class="project__desc">Print-ready files for packaging, postcards, stickers, and tags.</p>
         </article>
 
         <article class="project">
-          <a class="project__thumb" href="/email-design/" aria-label="Email Design portfolio"><img src="/images/client-work/email.webp" width="1200" height="1200" loading="lazy" alt=""></a>
-          <h3 class="project__name">Email Design</h3>
+          <div class="project__thumb"><img src="/images/client-work/email.webp" width="1200" height="1200" loading="lazy" alt=""></div>
+          <h3 class="project__name"><a href="/email-design/">Email Design</a></h3>
           <p class="project__tags">Campaigns &bull; Flows &bull; Klaviyo</p>
           <p class="project__desc">Email work from across brands, all in one place.</p>
         </article>
@@ -170,6 +170,12 @@
       navToggle.setAttribute("aria-expanded", open);
       navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+
+    // Phones have no hover, so a project's name is underlined as it passes mid-screen
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle("is-seen", e.isIntersecting);
+    }, { rootMargin: "-35% 0px -35% 0px" });
+    document.querySelectorAll(".project__name:has(a)").forEach((n) => seen.observe(n));
   </script>
 
   <footer class="site-footer" id="contact">
