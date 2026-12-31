@@ -4806,7 +4806,7 @@ body.nav-open .site-nav ul {
 
 /* A smaller box, with the marquee inside the first screen */
 .home-page .home-hero__text { aspect-ratio: auto; padding-block: var(--space-sm) var(--space); }
-.home-page .home-hero__blurb { max-width: 34rem; }
+.home-page .home-hero__blurb { max-width: 38rem; } /* keeps "this week." together on the last line */
 
 /* Names lead, tags follow */
 .home-page .project-grid { row-gap: var(--space); }
@@ -4824,7 +4824,7 @@ body.nav-open .site-nav ul {
 
 @media (min-width: 48rem) {
   .home-page .home-hero__text { padding-block: var(--space-sm); }
-  .home-page .home-hero__inner { grid-template-columns: min(34rem, 65%) auto; align-items: end; justify-content: start; }
+  .home-page .home-hero__inner { grid-template-columns: minmax(0, 1fr); }
   .home-page .home-hero__title { grid-column: 1 / -1; }
   .home-page .fineart__body { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .home-page .fineart__body .panel__title { grid-row: span 2; }
@@ -4847,3 +4847,75 @@ body.nav-open .site-nav ul {
 .sen-emails__hint,
 .pd-more,
 dl dd { line-height: 1.45; }
+
+/* ============================================================
+   Homepage, round three: linked tiles, compact art, ways to hire
+   ============================================================ */
+.home-page p { text-wrap: pretty; }
+
+.home-page .featured { padding-block-start: var(--space-sm); }
+.home-page .featured .eyebrow { margin-block-end: 1.25rem; }
+
+/* The whole tile is one link, named by the project */
+.home-page .project { position: relative; }
+.home-page .project__name a { color: inherit; text-decoration: none; }
+.home-page .project__name a::after { content: ""; position: absolute; inset: 0; }
+.home-page .project__name a:focus-visible { outline: 0; }
+.home-page .project__name a:focus-visible::after { outline: 3px solid var(--sun); outline-offset: 6px; }
+.home-page .project:hover .project__name a { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+
+/* Portrait and dog */
+.home-page .story__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-start: 0.5rem; }
+
+@media (min-width: 48rem) {
+  /* Text and the whole carving side by side, inside one screen */
+  .home-page .fineart { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; }
+  .home-page .fineart__media { order: 1; width: 100%; }
+  .home-page .fineart__body { grid-template-columns: minmax(0, 1fr); padding: var(--space-sm) var(--gutter); }
+  .home-page .fineart__body .panel__title { grid-row: auto; font-size: clamp(1.75rem, 3.2vw, 3.25rem); }
+}
+
+/* ============================================================
+   Thumb-sized links
+   ============================================================ */
+.site-title,
+.footer-meta a,
+.contact-link { padding-block: 0.6em; }
+
+.nav-toggle { min-width: 2.75rem; min-height: 2.75rem; }
+
+body.nav-open .site-nav ul { gap: 0; padding-block: 0.5rem 0; }
+body.nav-open .site-nav li { border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+body.nav-open .site-nav a { display: flex; align-items: center; min-height: 3rem; font-size: 1.375rem; }
+
+/* The dot stays small, the area around it takes the tap */
+.sen-headers__dot { position: relative; }
+.sen-headers__dots { gap: 0.9rem; }
+.sen-headers__dot::after { content: ""; position: absolute; inset: -0.5rem; }
+
+/* ============================================================
+   Carmiclay: headings that match the homepage project names
+   ============================================================ */
+.note .note-title,
+.context-box .note-title {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ============================================================
+   Small labels, dark enough to read on their own ground
+   ============================================================ */
+.moodboard-section .kicker,
+.pf-intro__role,
+.pd-section-label { color: #b0291d; }
+
+.type-section,
+.kicker--pill { background: #d53423; }
+
+.wedge-try { color: #d53423; }
+
+.kc-pattern .kicker--pill { background: #c73713; }
