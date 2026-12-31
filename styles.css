@@ -3993,13 +3993,16 @@ body.nav-open .site-nav ul {
 
 .kc-polaroids li {
   width: 46%;
+  position: relative;
   margin: -3% -1.5%;
   transition: rotate 0.25s, scale 0.25s;
 }
 
 .kc-polaroids img {
+  display: block;
   width: 100%;
-  box-shadow: 0 0.4rem 1.4rem rgb(23 13 0 / 0.35);
+  border-radius: 2px;
+  box-shadow: 1px 2px 3px rgb(23 13 0 / 0.45); /* lying flat, not floating */
 }
 
 .kc-polaroids li:nth-child(1) { rotate: -5deg; }
