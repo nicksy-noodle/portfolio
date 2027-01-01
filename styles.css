@@ -4049,41 +4049,66 @@ body.nav-open .site-nav ul {
 
 .kc-marks .hand {
   position: absolute;
-  inset: 100% 0 auto;
-  text-align: center;
+  inset: auto auto 94% 0;
   color: var(--red-deep);
   rotate: -4deg;
 }
 
-@media (min-width: 48rem) {
-  .kc-marks { grid-template-columns: repeat(3, 1fr); align-items: center; }
+/* The arrow shows which mouth won */
+.kc-pick-arrow {
+  position: absolute;
+  inset: 9% auto auto 3%;
+  width: 14%;
+  fill: none;
+  stroke: var(--red-deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+@media (min-width: 48rem) {
+  .kc-marks {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    margin-block-start: var(--space); /* room for the handwritten label */
+  }
+}
+
 
 .kc-color { padding-block-end: var(--space); }
 
-.kc-stripes {
-  display: block;
-  width: 100%;
-  min-height: 18rem;
-}
-
 .kc-swatches {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-sm) 0.75rem;
-  margin-block-start: var(--space);
+  --drop: clamp(2.5rem, 6vw, 5.5rem);
+  margin-block-start: var(--space-sm);
+  padding-block-end: var(--drop);
   font-size: var(--text-small);
   letter-spacing: 0.04em;
   text-align: center;
 }
 
-.kc-swatches span {
+/* Every other flame sits lower */
+.kc-swatches li:nth-child(even) { translate: 0 var(--drop); }
+
+/* Kaelyn's flame, outlined like the Marmalade daisies */
+.kc-swatches svg {
   display: block;
-  width: min(100%, 7rem);
-  aspect-ratio: 1;
-  margin: 0 auto 0.75rem;
-  border-radius: 50%;
-  background: var(--c);
+  width: min(100%, 9rem);
+  margin: 0 auto 1rem;
+  overflow: visible;
+  fill: var(--c);
+  stroke: #170d00;
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+
+.kc-swatches use,
+#kc-flame { vector-effect: non-scaling-stroke; }
+
+@media (min-width: 40rem) {
+  .kc-swatches { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (min-width: 64rem) {
@@ -5024,6 +5049,7 @@ body.nav-open .site-nav a { display: flex; align-items: center; min-height: 3rem
 .br-logo { display: grid; place-items: center; aspect-ratio: 1; padding: 12%; }
 .br-logo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .br-logo--full { padding: 0; }
+.br-logo--round { padding: 5%; background: var(--sand); }
 
 .br-steps { display: grid; gap: var(--space-sm) clamp(0.75rem, 2vw, 1.5rem); }
 .br-steps + .br-steps { margin-block-start: var(--space); }
@@ -5043,4 +5069,35 @@ body.nav-open .site-nav a { display: flex; align-items: center; min-height: 3rem
 @media (min-width: 48rem) {
   .br-logos, .br-patterns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .br-steps, .br-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Full-width slideshow: one whole piece at a time, on a color from the piece */
+.sen-slider.br-show { --per-view: 1; --gap: 0px; }
+
+.br-stage {
+  display: grid;
+  height: min(86svh, 128vw);
+  padding: clamp(1.25rem, 4.5vw, 4rem);
+  background: var(--on);
+}
+
+/* The art's own edge color fills the slide, so it can run to the edges */
+.br-stage--edge { padding: 0; }
+.br-stage picture { display: contents; }
+
+/* Prints all hang on the same light wall, with a hairline so pale paper shows */
+.br-stage--print { place-items: center; }
+.br .br-stage img { min-height: 0; height: 100%; object-fit: contain; }
+.br .br-stage--print { grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: var(--paper); }
+.br .br-stage--print img { width: auto; height: auto; max-width: 100%; max-height: 100%; outline: 1px solid #d9cfae; }
+.br-show figcaption { padding-inline: var(--gutter); text-align: center; }
+.br-show .sen-slider__controls { align-items: center; }
+.br-count { min-width: 3.5em; text-align: center; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+
+/* Poster set: one at a time on phones, three across from tablet up */
+.br-posters { margin-block-end: var(--space); }
+.br-posters img { border: 1px solid #d9cfae; /* keeps the cream posters from fading into the page */ }
+@media (min-width: 48rem) {
+  .br-posters { --per-view: 3; --gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .br-posters .sen-slider__controls { display: none; }
 }
